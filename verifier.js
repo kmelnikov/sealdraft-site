@@ -389,6 +389,8 @@ function buildGoalConfig(mode, rawWords, rawMinutes) {
   if (!SPEC.goalModes.has(mode)) throw new Error(`Unknown goal mode name: ${mode}`);
   const usesWords = mode !== "minutes";
   const usesMinutes = mode !== "words";
+  if (!usesWords && rawWords !== 0n) throw new Error("Unused word target must be zero");
+  if (!usesMinutes && rawMinutes !== 0n) throw new Error("Unused minute target must be zero");
   if (usesWords && (rawWords === 0n || rawWords > SPEC.maxTargetWords)) {
     throw new Error(`Target word count out of range: ${rawWords}`);
   }
@@ -546,6 +548,23 @@ async function replayEvents(expectedGenesis, events) {
   return { totals: state };
 }
 
+function roundHalfEven(value, places) {
+  const scale = 10 ** places;
+  const scaled = value * scale;
+  const floor = Math.floor(scaled);
+  const diff = scaled - floor;
+  if (Math.abs(diff - 0.5) <= 1e-12) {
+    return (floor % 2 === 0 ? floor : floor + 1) / scale;
+  }
+  return Math.round(scaled) / scale;
+}
+
+function matchesMetric(claim, expected, places) {
+  if (!Number.isFinite(claim) || claim < 0) return false;
+  const eps = (0.5 + 1e-9) / 10 ** places;
+  return Math.abs(claim - expected) <= eps || claim === roundHalfEven(expected, places);
+}
+
 function verifyChainAndCounts(map, totals, checks) {
   if (totals.headHash !== reqStr(map, "final_chain_hash")) return "Final chain hash mismatch";
   if (totals.firstKind !== "checkpoint" || totals.lastKind !== "checkpoint") {
@@ -555,7 +574,9 @@ function verifyChainAndCounts(map, totals, checks) {
   if (totals.typedSum !== reqU64(map, "typed_chars") || totals.pastedSum !== reqU64(map, "pasted_chars")) {
     return "Typed or pasted character totals mismatch event chain";
   }
-  if (Math.abs(reqF64(map, "paste_ratio") - computePasteRatio(totals.typedSum, totals.pastedSum)) > 0.001) {
+  const ratio = reqF64(map, "paste_ratio");
+  if (ratio < 0 || ratio > 1) return "Paste ratio outside range";
+  if (!matchesMetric(ratio, computePasteRatio(totals.typedSum, totals.pastedSum), 4)) {
     return "Paste ratio mismatch";
   }
   return null;
@@ -577,7 +598,7 @@ async function verifyMaterialAndSeal(map, header, totals, checks) {
   if (addedWords !== (finalWords > baseWords ? finalWords - baseWords : 0n)) {
     return "Added words claim disagrees with baseline and final words";
   }
-  if (Math.abs(reqF64(map, "wpm") - computeWpm(addedWords, durationMs)) > 0.05) {
+  if (!matchesMetric(reqF64(map, "wpm"), computeWpm(addedWords, durationMs), 2)) {
     return "WPM claim disagrees with added words and duration";
   }
   if (header.outcome === "completed" && !isGoalSatisfied(header.goal, addedWords, durationMs)) {
@@ -612,7 +633,7 @@ async function verifyDocumentBinding(binding) {
       valid: true,
       eventsChecked: binding.checked,
       documentHashChecked: false,
-      documentHashMatched: true,
+      documentHashMatched: false,
       documentWordsMatched: true,
       detail: `Valid receipt hash chain and seal (${binding.checked} events).`,
       checks: binding.ctx.checks,
@@ -661,7 +682,7 @@ async function verifyParsedReceipt(map, optionalDocText, ctx) {
 export async function verifyReceipt(receiptJsonText, optionalDocText = null) {
   const ctx = {
     eventsChecked: 0,
-    documentHashChecked: optionalDocText !== null && optionalDocText !== undefined,
+    documentHashChecked: false,
     summary: null,
     checks: {
       jsonValid: false, genesisValid: false, chainValid: false,
@@ -670,8 +691,8 @@ export async function verifyReceipt(receiptJsonText, optionalDocText = null) {
   };
   try {
     const root = parseStrictJson(receiptJsonText);
-    if (root.type !== "object") return failReport("Receipt root must be a JSON object", ctx);
     ctx.checks.jsonValid = true;
+    if (root.type !== "object") return failReport("Receipt root must be a JSON object", ctx);
     ctx.summary = extractSummary(root.value);
     return await verifyParsedReceipt(root.value, optionalDocText, ctx);
   } catch (err) {

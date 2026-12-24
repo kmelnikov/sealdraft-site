@@ -17,7 +17,7 @@
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="index.html#features">Features</a>
-        <a href="verify.html">Verify Receipt</a>
+        <a href="verify.html">Check Record</a>
         <a href="index.html#pricing">Pricing</a>
         <a href="privacy.html">Privacy</a>
       </nav>
@@ -32,13 +32,13 @@
       <span class="eyebrow">Documentation &amp; Help · SealDraft 0.1.0</span>
       <h1>Support &amp; Getting Started</h1>
       <p>
-        Everything you need to install SealDraft, run distraction-free writing sessions, use the guaranteed emergency exit, and verify provenance receipts completely offline.
+        Everything you need to install SealDraft, run distraction-free writing sessions, use the guaranteed emergency exit, and check a Writing Record offline.
       </p>
 
       <div class="doc-card">
         <h2 id="install" style="margin-top:0;">1. Install</h2>
         <p>
-          <strong>Direct DMG:</strong> Open <code>SealDraft.dmg</code>, drag <code>SealDraft.app</code> to your <code>Applications</code> folder, and open SealDraft from Applications.
+          <strong>Direct DMG:</strong> Open <code>SealDraft.dmg</code>, drag <code>SealDraft.app</code> to your <code>Applications</code> folder, and open SealDraft from Applications. Paste the <code>SD1.</code> key delivered with your purchase into the activation field. Activation works offline.
         </p>
         <p>
           <strong>Mac App Store:</strong> Install directly from the Mac App Store on macOS 13.0 (Ventura) or newer on Apple Silicon. SealDraft runs inside the macOS App Sandbox and requires zero system permissions.
@@ -46,10 +46,10 @@
 
         <h2>2. Configure Your Focus Session</h2>
         <ul>
-          <li>Choose a goal mode: <strong>Words</strong>, <strong>Minutes</strong>, <strong>Both</strong>, or <strong>Either</strong>.</li>
+          <li>Choose a goal mode: <strong>Words</strong>, <strong>Minutes</strong>, or <strong>Both</strong>. In Both, select <strong>+</strong> to require both targets or <strong>or</strong> to finish at the first target.</li>
           <li>Pick a quick preset or enter custom targets (<code>1–500,000</code> new words; <code>1–480</code> minutes).</li>
           <li>Start from a new blank draft or open an existing UTF-8 <code>.md</code> / <code>.txt</code> document.</li>
-          <li>Select a distraction-free theme (<strong>Dark</strong>, <strong>Light</strong>, or <strong>Sepia</strong>) and font size (<code>Cmd+</code> / <code>Cmd-</code>).</li>
+          <li>Select a distraction-free theme (<strong>Dark</strong>, <strong>Light</strong>, or <strong>Sepia</strong>) and font size (<strong>A−</strong> / <strong>A+</strong>).</li>
           <li>Click <strong>Start Locked Session</strong>.</li>
         </ul>
 
@@ -65,17 +65,17 @@
           <li>Click <strong>Exit Early</strong> and then <strong>Confirm Exit</strong> in the top bar within 5 seconds (<code>Esc</code> cancels).</li>
         </ul>
         <p>
-          SealDraft flushes an atomic autosave of your draft before exiting cleanly to the summary window so you never lose work.
+          SealDraft flushes an atomic autosave of your draft before exiting cleanly to the summary window.
         </p>
 
-        <h2>5. Save Draft &amp; Verify Provenance Receipts Offline</h2>
+        <h2>5. Save Your Draft and Check the Writing Record</h2>
         <p>
-          When your goal is reached (or after an early exit), save your <code>.md</code> / <code>.txt</code> draft and optionally export a local SHA-256 provenance receipt (<code>.json</code>, <code>.md</code>, or <code>.pdf</code>).
+          When your goal is reached (or after an early exit), save your <code>.md</code> / <code>.txt</code> draft and optionally export a Writing Record. Choose <code>.receipt.json</code> for verification or PDF or Markdown for a human-readable report.
         </p>
         <p>You can verify any receipt 100% offline in three ways:</p>
         <ol>
           <li>Inside SealDraft via <strong>SealDraft → Verify Saved Receipt…</strong> in the menu bar</li>
-          <li>In your browser with zero uploads via the <a href="verify.html">Offline Receipt Verifier</a></li>
+          <li>In your browser with zero uploads via the <a href="verify.html">Check Record</a></li>
           <li>From Terminal using the companion DMG CLI (<code>sealdraft-verify</code>) or sandboxed stdin verification:</li>
         </ol>
         <div class="code-panel" style="margin-top:12px;">
@@ -104,7 +104,7 @@ cat receipt.json | /Applications/SealDraft.app/Contents/MacOS/SealDraft --verify
       <div><strong>SealDraft</strong> · 100% offline macOS focus editor · Support &amp; Docs</div>
       <nav class="footer-links" aria-label="Footer navigation">
         <a href="index.html">Home</a>
-        <a href="verify.html">Verify Receipt</a>
+        <a href="verify.html">Check Record</a>
         <a href="privacy.html">Privacy Policy</a>
       </nav>
     </div>

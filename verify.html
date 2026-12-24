@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Offline Writing Record Verifier — SealDraft</title>
-  <meta name="description" content="Verify that a SealDraft document was typed by hand without copy-paste and untouched after the session—100% locally in your browser with zero uploads.">
+  <meta name="description" content="Compare a draft with its Writing Record and inspect recorded typing and paste activity—100% locally in your browser with zero uploads.">
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -17,7 +17,7 @@
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="index.html#features">Features</a>
-        <a href="verify.html" aria-current="page">Verify Receipt</a>
+        <a href="verify.html" aria-current="page">Check Record</a>
         <a href="index.html#pricing">Pricing</a>
         <a href="privacy.html">Privacy</a>
       </nav>
@@ -33,7 +33,7 @@
         <span class="eyebrow">100% Local in Your Browser — Zero Uploads</span>
         <h1>Offline Writing Record Verifier</h1>
         <p class="hero-lead" style="max-width:740px;">
-          Check whether a draft was typed by hand, how long it took, and whether anything was pasted or edited after the session. Everything runs privately inside your browser—your document never leaves your computer.
+          Check whether the draft matches the Writing Record and see recorded typing vs paste activity. Everything runs privately inside your browser—your document never leaves your computer.
         </p>
 
         <div class="verifier-toolbar">
@@ -46,8 +46,7 @@
           <div id="receipt-drop-zone" class="drop-zone">
             <div class="drop-header">
               <label for="receipt-input">1. Writing Record (.receipt.json) — Required</label>
-              <label class="file-label" for="receipt-file">Choose file…</label>
-              <input id="receipt-file" class="file-input-hidden" type="file" accept=".json,application/json,text/plain">
+              <label class="file-label" for="receipt-file">Choose file…<input id="receipt-file" class="file-input-hidden" type="file" accept=".json,application/json,text/plain"></label>
             </div>
             <textarea id="receipt-input" class="verifier-textarea" spellcheck="false" placeholder="Drop the .receipt.json file shared by the writer, or paste its text here…"></textarea>
             <div id="receipt-file-meta" class="file-meta">Checks session timing, typing pace, paste percentage, and detects any manual edits to the record.</div>
@@ -56,11 +55,10 @@
           <div id="doc-drop-zone" class="drop-zone">
             <div class="drop-header">
               <label for="doc-input">2. Draft Document (.md / .txt) — Optional</label>
-              <label class="file-label" for="doc-file">Choose file…</label>
-              <input id="doc-file" class="file-input-hidden" type="file" accept=".md,.txt,text/markdown,text/plain">
+              <label class="file-label" for="doc-file">Choose file…<input id="doc-file" class="file-input-hidden" type="file" accept=".md,.txt,text/markdown,text/plain"></label>
             </div>
             <textarea id="doc-input" class="verifier-textarea" spellcheck="false" placeholder="Optional: drop or paste the matching .md / .txt draft to confirm not a single word was changed after the session…"></textarea>
-            <div id="doc-file-meta" class="file-meta">Leave empty to check the writing record alone; add the draft to confirm the exact file matches.</div>
+            <div id="doc-file-meta" class="file-meta">Leave empty to check the Writing Record alone; add the draft to confirm the exact file matches.</div>
           </div>
         </div>
 
@@ -77,6 +75,9 @@
           <p id="verdict-detail" class="verdict-detail"></p>
 
           <div class="stat-grid">
+            <div class="stat-box"><span class="stat-label">Goal Mode</span><div class="stat-value" id="stat-mode">—</div></div>
+            <div class="stat-box"><span class="stat-label">Words Added</span><div class="stat-value" id="stat-added">—</div></div>
+            <div class="stat-box"><span class="stat-label">Duration</span><div class="stat-value" id="stat-duration">—</div></div>
             <div class="stat-box">
               <span class="stat-label">Outcome</span>
               <div id="stat-outcome" class="stat-value">—</div>
@@ -86,7 +87,7 @@
               <div id="stat-events" class="stat-value">0</div>
             </div>
             <div class="stat-box">
-              <span class="stat-label">Paste Ratio</span>
+              <span class="stat-label">Pasted</span>
               <div id="stat-paste" class="stat-value">—</div>
             </div>
             <div class="stat-box">
@@ -95,9 +96,11 @@
             </div>
           </div>
 
+          <details class="tech-details"><summary>Technical verification details (SHA-256 &amp; RFC 8259)</summary>
           <div id="checks-grid" class="checks-grid"></div>
 
           <dl id="hash-list" class="hash-list"></dl>
+          </details>
         </section>
 
         <section style="margin-top:44px;" aria-label="How verification works and why it is useful">
@@ -121,7 +124,7 @@
             <article class="card">
               <span class="step-num">03</span>
               <h3>Anyone can check it in 5 seconds</h3>
-              <p>A teacher, editor, or client drops the record and draft onto this page (no app install, no login, no upload) and sees immediately if the file matches and whether <code>0%</code> was copy-pasted.</p>
+              <p>A teacher, editor, or client drops the record and draft onto this page (no app install, no login, no upload) and sees immediately if the file matches and the recorded paste activity.</p>
             </article>
           </div>
 
@@ -129,13 +132,13 @@
             <article class="card">
               <h3>When this is actually useful</h3>
               <p>
-                <strong>False AI-detector flags:</strong> Automated AI checkers often mislabel careful human prose. Showing a clean writing record—real duration, natural pace, and <code>0%</code> copy-paste—gives students, freelancers, and journalists concrete backup without switching to cloud editors.
+                <strong>False AI-detector flags:</strong> Automated AI checkers often mislabel careful human prose. Showing a clean Writing Record—real duration, natural pace, and recorded paste activity—gives students, freelancers, and journalists concrete backup without switching to cloud editors.
               </p>
             </article>
             <article class="card">
               <h3>What it honestly does (and does not) prove</h3>
               <p>
-                It proves the draft matches the exact text typed during that SealDraft session with no hidden paste dumps or post-session edits. It does <strong>not</strong> record your screen or stop someone from manually re-typing text off a phone—it is a private backup for honest writers, not surveillance.
+                Check whether the draft matches the Writing Record and see recorded typing vs paste activity. The record cannot identify who typed the words.
               </p>
             </article>
           </div>
@@ -249,14 +252,21 @@
       resultCard.classList.toggle("is-invalid", !report.valid);
 
       verdictPill.className = `verdict-pill ${report.valid ? "is-valid" : "is-invalid"}`;
-      verdictPill.textContent = report.valid ? "VALID RECEIPT" : "INVALID / TAMPERED";
+      verdictPill.textContent = report.valid ? "VALID RECORD"
+        : report.documentHashChecked ? "DOCUMENT MISMATCH"
+        : report.checks.jsonValid ? "INVALID RECORD" : "UNREADABLE INPUT";
       verdictDetail.textContent = report.detail;
 
       const s = report.summary;
-      sessionMeta.textContent = s ? `session: ${s.sessionId} · mode: ${s.goalMode}` : "";
-      statOutcome.textContent = s ? s.outcome : "—";
+      sessionMeta.textContent = s ? `session: ${s.sessionId}` : "";
+      statOutcome.textContent = ({ completed: "Goal Reached", emergency_exited: "Exited Early" })[s?.outcome] ?? "—";
+      const modes = { words: "Words", minutes: "Minutes", words_and_minutes: "Words + Minutes", words_or_minutes: "Words or Minutes" };
+      document.getElementById("stat-mode").textContent = modes[s?.goalMode] ?? "—";
+      document.getElementById("stat-added").textContent = s?.addedWords != null ? "+" + s.addedWords : "—";
+      const seconds = Math.floor(s?.durationMs / 1000);
+      document.getElementById("stat-duration").textContent = s?.durationMs != null ? Math.floor(seconds / 60) + "m " + String(seconds % 60).padStart(2, "0") + "s" : "—";
       statEvents.textContent = String(report.eventsChecked);
-      statPaste.textContent = s && s.pasteRatio !== null ? `${(s.pasteRatio * 100).toFixed(1)}%` : "—";
+      statPaste.textContent = s && s.pasteRatio !== null ? `${s.pastedChars} chars (${s.pastedChars > 0 && s.pasteRatio < 0.001 ? "<0.1" : (s.pasteRatio * 100).toFixed(1)}%)` : "—";
       statWpm.textContent = s && s.wpm !== null ? `${s.wpm.toFixed(1)}` : "—";
 
       checksGrid.replaceChildren(
@@ -266,7 +276,7 @@
         createCheckChip("Totals, Pace & Goal", report.checks.totalsValid),
         createCheckChip("Terminal Seal Hash", report.checks.sealValid),
         createCheckChip(
-          report.documentHashChecked ? "Document SHA-256 & Words" : "Document (Not Provided)",
+          report.documentHashChecked ? "Document SHA-256 & Words" : "Document (Not Checked)",
           report.documentHashChecked ? (report.checks.documentHashValid && report.checks.documentWordsValid) : null,
         ),
       );
@@ -282,10 +292,30 @@
       }
     }
 
+    let loadedReceiptText = null;
+    let loadedDocText = null;
+    let hasLoadedDoc = false;
+    let verifyRunId = 0;
+    const pendingFiles = new Set();
+    const unreadableFiles = new Set();
+    function invalidate() {
+      verifyRunId++;
+      resultCard.hidden = true;
+    }
+    function resetSources() {
+      receiptInput.dispatchEvent(new Event("input"));
+      docInput.dispatchEvent(new Event("input"));
+    }
+
     async function runVerification() {
-      const receiptText = receiptInput.value;
-      const docText = docInput.value.length > 0 ? docInput.value : null;
-      const report = await verifyReceipt(receiptText, docText);
+      const run = ++verifyRunId;
+      resultCard.hidden = true;
+      if (pendingFiles.size) return;
+      const receiptText = loadedReceiptText ?? receiptInput.value;
+      const docText = hasLoadedDoc ? loadedDocText : (docInput.value || null);
+      const report = await verifyReceipt(unreadableFiles.size ? "" : receiptText, docText);
+      if (run !== verifyRunId) return;
+      if (unreadableFiles.size) report.detail = "Choose a readable UTF-8 file or enter text manually.";
       renderResult(report);
       resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
@@ -294,11 +324,47 @@
       const zone = document.getElementById(zoneId);
       const fileInput = document.getElementById(fileInputId);
 
+      let revision = 0;
+      function setSource(text) {
+        if (textareaEl === receiptInput) loadedReceiptText = text;
+        else {
+          loadedDocText = text;
+          hasLoadedDoc = text !== null;
+        }
+      }
+      textareaEl.addEventListener("input", () => {
+        revision++;
+        pendingFiles.delete(fileInputId);
+        unreadableFiles.delete(fileInputId);
+        invalidate();
+        setSource(null);
+        fileInput.value = "";
+        metaEl.textContent = "";
+      });
       async function loadFile(file) {
         if (!file) return;
-        textareaEl.value = await file.text();
+        const current = ++revision;
+        pendingFiles.add(fileInputId);
+        unreadableFiles.delete(fileInputId);
+        invalidate();
+        let text;
+        try {
+          text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(await file.arrayBuffer());
+        } catch {
+          if (current !== revision) return;
+          textareaEl.value = "";
+          textareaEl.dispatchEvent(new Event("input"));
+          unreadableFiles.add(fileInputId);
+          metaEl.textContent = "Could not read the file as UTF-8.";
+          await runVerification();
+          return;
+        }
+        if (current !== revision) return;
+        pendingFiles.delete(fileInputId);
+        setSource(text);
+        textareaEl.value = text;
         metaEl.textContent = `Loaded locally: ${file.name} (${file.size.toLocaleString()} bytes) — 0 bytes uploaded`;
-        if (receiptInput.value.trim().length > 0) {
+        if (textareaEl === receiptInput || receiptInput.value.trim().length > 0) {
           await runVerification();
         }
       }
@@ -318,24 +384,27 @@
 
     document.getElementById("btn-verify").addEventListener("click", runVerification);
     document.getElementById("btn-demo-valid").addEventListener("click", async () => {
+      resetSources();
       receiptInput.value = DEMO_RECEIPT;
       docInput.value = DEMO_DRAFT;
-      receiptMeta.textContent = "Loaded genuine demo writing record (7 bursts, 0% pasted).";
+      receiptMeta.textContent = "Loaded genuine demo Writing Record (7 bursts, 0% pasted).";
       docMeta.textContent = "Loaded exact matching demo draft (48 words).";
       await runVerification();
     });
     document.getElementById("btn-demo-tampered").addEventListener("click", async () => {
+      resetSources();
       receiptInput.value = DEMO_RECEIPT;
       docInput.value = TAMPERED_DRAFT;
-      receiptMeta.textContent = "Loaded valid demo writing record — paired with an altered draft.";
+      receiptMeta.textContent = "Loaded valid demo Writing Record — paired with an altered draft.";
       docMeta.textContent = "Altered draft: changed 'forty minutes' -> 'ninety minutes' (same word count, so the fingerprint breaks).";
       await runVerification();
     });
     document.getElementById("btn-clear").addEventListener("click", () => {
+      resetSources();
       receiptInput.value = "";
       docInput.value = "";
       receiptMeta.textContent = "Cleared. Drop a .receipt.json file or paste its text here.";
-      docMeta.textContent = "Leave empty to check the writing record alone; add the draft to confirm the exact file matches.";
+      docMeta.textContent = "Leave empty to check the Writing Record alone; add the draft to confirm the exact file matches.";
       resultCard.hidden = true;
     });
   </script>

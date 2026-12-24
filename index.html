@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SealDraft — Offline macOS Focus Editor &amp; Proof of Human Writing</title>
-  <meta name="description" content="100% offline native macOS focus editor. Lock out distractions until your word or time goal is met, then save plain Markdown with an optional offline record proving you typed it by hand.">
+  <meta name="description" content="100% offline native macOS focus editor. Lock out distractions until your word or time goal is met, then save plain Markdown with an optional offline record of typing and paste activity.">
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -17,7 +17,7 @@
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#features">Features</a>
-        <a href="verify.html">Verify Receipt</a>
+        <a href="verify.html">Check Record</a>
         <a href="#pricing">Pricing</a>
         <a href="privacy.html">Privacy</a>
       </nav>
@@ -35,9 +35,9 @@
             <img class="hero-app-icon" src="assets/icon.svg" alt="SealDraft macOS application icon" width="58" height="58">
             <span class="eyebrow">100% Offline macOS Focus Editor · Native &amp; Private</span>
           </div>
-          <h1>Lock out distractions. Finish the draft. Prove you wrote it by hand.</h1>
+          <h1>Lock out distractions. Finish the draft. Keep the Writing Record.</h1>
           <p class="hero-lead">
-            Set a word or time goal, lock every screen until you finish, and save plain Markdown—with an optional offline writing record showing 0% copy-paste if a client or professor ever asks.
+            Set a word or time goal, lock every screen until you finish, and save plain Markdown—with an optional offline Writing Record of typing and paste activity.
           </p>
           <div class="hero-cta">
             <a class="btn btn-primary btn-lg" href="#pricing">Get SealDraft — $14.99</a>
@@ -72,11 +72,11 @@
               <span id="editor-word-count">37 / 50</span>
               <span id="editor-paste-count">pasted: 0 chars</span>
             </div>
-            <span id="editor-goal-status" class="editor-goal-badge">13 words toward sprint goal</span>
+            <span id="editor-goal-status" class="editor-goal-badge">13 words left</span>
           </div>
           <div class="editor-footer" style="padding-top:6px;padding-bottom:8px;opacity:0.82;">
             <span>Emergency exit in app: Ctrl+Opt+Cmd+Esc twice</span>
-            <span class="mono">Iowan Old Style · Local writing record</span>
+            <span class="mono">Iowan Old Style · Local Writing Record</span>
           </div>
         </div>
       </div>
@@ -98,19 +98,19 @@
           <article class="card">
             <span class="step-num">02</span>
             <h3>Write Without Distractions</h3>
-            <p>Cover every connected display in Dark, Sepia, or Light with hover-revealed chrome, Typewriter and Focus modes, <code>Cmd+F</code> Find, optional Paste Block or No-Deleting mode, and atomic local autosave.</p>
+            <p>Cover every connected display in Dark, Sepia, or Light with hover-revealed chrome, Typewriter and Focus modes, <code>Cmd+F</code> Find, optional Block Pasting or No Deleting mode, and atomic local autosave.</p>
           </article>
           <article class="card">
             <span class="step-num">03</span>
             <h3>Save Plain Text — Or Share Proof</h3>
-            <p>Reaching your goal unlocks the screen smoothly without kicking you out mid-sentence. Save plain <code>.md</code> / <code>.txt</code> files directly (Obsidian/Git write-through), copy text in one click, or export an optional offline writing record (<code>.pdf</code> / <code>.json</code>) showing time spent and <code>0%</code> copy-paste.</p>
+            <p>Reaching your goal unlocks the screen smoothly without kicking you out mid-sentence. Save plain <code>.md</code> / <code>.txt</code> files directly (Obsidian/Git write-through), copy text in one click, or export an optional offline Writing Record (<code>.pdf</code> / <code>.json</code>) showing time spent and recorded paste activity.</p>
           </article>
         </div>
 
-        <aside class="callout" style="margin-top:28px;" aria-label="Why an offline writing record matters">
-          <h3>Why an offline writing record? (Google Docs history, without the cloud)</h3>
+        <aside class="callout" style="margin-top:28px;" aria-label="Why an offline Writing Record matters">
+          <h3>Why an offline Writing Record? (Google Docs history, without the cloud)</h3>
           <p>
-            AI detectors regularly false-flag human writing. In Google Docs you can point to cloud edit history, but in local Markdown editors you only have a finished file. SealDraft acts like a private flight recorder for honest writers: it logs session duration, typing pace, and whether anything was pasted—then binds that log to your exact file locally. If a professor, editor, or client ever asks, you can attach a clean PDF report showing you typed it by hand without uploading a single word.
+            AI detectors regularly false-flag human writing. In Google Docs you can point to cloud edit history, but in local Markdown editors you only have a finished file. SealDraft acts like a private flight recorder for honest writers: it logs session duration, typing pace, and whether anything was pasted—then binds that log to your exact file locally. If a professor, editor, or client ever asks, you can attach a clean PDF report showing your recorded writing activity without uploading a single word.
           </p>
         </aside>
 
@@ -121,8 +121,8 @@
         </div>
         <div class="grid-2">
           <article class="card">
-            <h3>Paste Block &amp; First-Draft Modes</h3>
-            <p>Enable optional <strong>Paste Block</strong> to guarantee <code>0%</code> pasted in your writing record, or toggle <strong>No-Backspace</strong> forward-only drafting to silence your inner editor until the words are down.</p>
+            <h3>Block Pasting &amp; First-Draft Modes</h3>
+            <p>Enable optional <strong>Block Pasting</strong> to disable pasting during the session, or toggle <strong>No Deleting</strong> forward-only drafting to silence your inner editor until the words are down.</p>
           </article>
           <article class="card">
             <h3>Editorial Zen Writing Craft</h3>
@@ -207,9 +207,9 @@
                 <td>No</td>
               </tr>
               <tr>
-                <td>Anti-editing &amp; Paste Block modes</td>
-                <td class="col-highlight">Yes (block copy-paste &amp; optional No-Backspace)</td>
-                <td>No</td>
+                <td>Anti-editing &amp; Block Pasting modes</td>
+                <td class="col-highlight">Yes (block copy-paste &amp; optional No Deleting)</td>
+                <td>Yes (Pro adds paste &amp; backspace blocking)</td>
                 <td>No</td>
                 <td>No</td>
               </tr>
@@ -221,7 +221,7 @@
                 <td>No</td>
               </tr>
               <tr>
-                <td>Proof you typed it by hand</td>
+                <td>Checkable Writing Record</td>
                 <td class="col-highlight">Yes (optional offline PDF &amp; browser check)</td>
                 <td>No</td>
                 <td>No (manual tags only)</td>
@@ -277,8 +277,8 @@
               <div class="price-tag">$14.99</div>
               <p class="price-sub">One-time purchase · Notarized Apple Silicon DMG</p>
               <ul class="check-list">
-                <li><span class="check-mark">✓</span><span>Signed &amp; Apple-notarized <code>SealDraft.dmg</code> with zero license-server DRM</span></li>
-                <li><span class="check-mark">✓</span><span>Pure Human Paste Block (0% pasted), No-Backspace, Typewriter &amp; Focus modes</span></li>
+                <li><span class="check-mark">✓</span><span>Signed &amp; Apple-notarized <code>SealDraft.dmg</code> includes an offline <code>SD1.</code> license key. Activate without internet access.</span></li>
+                <li><span class="check-mark">✓</span><span>Block Pasting, No Deleting, Typewriter &amp; Focus modes</span></li>
                 <li><span class="check-mark">✓</span><span>Offline procedural keystroke clicks &amp; brown noise, Menu Bar Quick-Start &amp; 14-day streak</span></li>
                 <li><span class="check-mark">✓</span><span>Companion CLI verifier (<code>sealdraft-verify</code>), PDF certificates &amp; Obsidian/Git write-through</span></li>
               </ul>
@@ -296,7 +296,7 @@
               <p class="price-sub">One-time purchase · Family Sharing &amp; automatic updates</p>
               <ul class="check-list">
                 <li><span class="check-mark">✓</span><span>Installed and updated automatically via the Mac App Store</span></li>
-                <li><span class="check-mark">✓</span><span>Identical 100% offline native Mac app (no internet, no tracking)</span></li>
+                <li><span class="check-mark">✓</span><span>Identical 100% offline native Mac app (no license key required)</span></li>
                 <li><span class="check-mark">✓</span><span>Soft inline Markdown, Dark / Sepia / Light themes, offline procedural sound &amp; crash recovery</span></li>
                 <li><span class="check-mark">✓</span><span>Menu Bar Quick-Start, local 14-day streak, Obsidian/Git write-through &amp; <code>.json</code> / <code>.md</code> / <code>.pdf</code> receipts</span></li>
               </ul>
@@ -312,7 +312,7 @@
             <span class="eyebrow">Free Browser Check · Zero Uploads</span>
             <h3 style="margin:10px 0 6px;font-family:var(--font-serif);font-size:24px;color:var(--teal-deep);">How verification works — for editors, clients, and teachers</h3>
             <p style="margin:0;color:var(--ink-soft);">
-              Anyone you share your draft with can check your writing record in seconds without installing SealDraft or uploading your text. They drop your <code>.receipt.json</code> and draft into the verifier to confirm how long you wrote, that <code>0%</code> was copy-pasted, and that the file wasn't altered after you finished.
+              Anyone you share your draft with can check your Writing Record in seconds without installing SealDraft or uploading your text. They drop your <code>.receipt.json</code> and draft into the verifier to check whether the draft matches the Writing Record and see recorded typing vs paste activity.
             </p>
           </div>
           <a class="btn btn-outline btn-lg" href="verify.html">Try Offline Verifier</a>
@@ -340,7 +340,7 @@
 
           <div class="faq-item">
             <button class="faq-trigger" type="button" aria-expanded="false">
-              <span>Does the writing record save my actual text or keystrokes?</span>
+              <span>Does the Writing Record save my actual text or keystrokes?</span>
               <span class="faq-chevron" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel">
@@ -350,7 +350,7 @@
 
           <div class="faq-item">
             <button class="faq-trigger" type="button" aria-expanded="false">
-              <span>Does checking a writing record upload my draft anywhere?</span>
+              <span>Does checking a Writing Record upload my draft anywhere?</span>
               <span class="faq-chevron" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel">
@@ -364,7 +364,7 @@
               <span class="faq-chevron" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel">
-              SealDraft continuously writes your draft to a separate temporary copy on disk before replacing the previous version, so even a sudden power cut leaves your last saved text intact. On next launch, a recovery banner lets you restore it in one click (<a href="privacy.html#technical">see technical details</a>).
+              SealDraft recovers your last local autosave (every 2–10s). On next launch, a recovery banner lets you restore it in one click (<a href="privacy.html#technical">see technical details</a>).
             </div>
           </div>
 
@@ -398,7 +398,7 @@
         <strong>SealDraft</strong> · <span>100% offline macOS focus editor · Zero trackers · Zero cookies</span>
       </div>
       <nav class="footer-links" aria-label="Footer navigation">
-        <a href="verify.html">Verify Receipt</a>
+        <a href="verify.html">Check Record</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="support.html">Support &amp; Getting Started</a>
       </nav>

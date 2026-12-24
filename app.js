@@ -12,9 +12,10 @@ const APP_STATE = { pastedChars: 0, startTimeMs: null, goalWords: 50 };
 
 function formatGoalLabel(words) {
   if (words >= APP_STATE.goalWords) {
-    return "Goal reached — ready to seal";
+    return "Goal reached — ready to finish";
   }
-  return `${APP_STATE.goalWords - words} words toward sprint goal`;
+  const left = APP_STATE.goalWords - words;
+  return left === 1 ? "1 word left" : `${left} words left`;
 }
 
 function updateEditorMetrics() {
