@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SealDraft — Offline macOS Focus Editor &amp; SHA-256 Provenance Receipts</title>
-  <meta name="description" content="100% offline native macOS focus editor in pure safe Rust and AppKit. Lock out distractions until your word or time goal is met, then export your draft with a verifiable SHA-256 provenance receipt.">
+  <title>SealDraft — Offline macOS Focus Editor &amp; Proof of Human Writing</title>
+  <meta name="description" content="100% offline native macOS focus editor in pure safe Rust and AppKit. Lock out distractions until your word or time goal is met, then save plain Markdown with an optional offline record proving you typed it by hand.">
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -35,13 +35,13 @@
             <img class="hero-app-icon" src="assets/icon.svg" alt="SealDraft macOS application icon" width="58" height="58">
             <span class="eyebrow">100% Offline macOS Focus Editor · Pure Safe Rust + Native AppKit</span>
           </div>
-          <h1>Lock out distractions. Finish the draft. Seal the proof.</h1>
+          <h1>Lock out distractions. Finish the draft. Prove you wrote it by hand.</h1>
           <p class="hero-lead">
-            Set a word or time goal, enter a calm full-screen writing shield across all displays, and export your Markdown draft alongside a verifiable local SHA-256 provenance receipt.
+            Set a word or time goal, lock every screen until you finish, and save plain Markdown—with an optional offline writing record showing 0% copy-paste if a client or professor ever asks.
           </p>
           <div class="hero-cta">
             <a class="btn btn-primary btn-lg" href="#pricing">Get SealDraft — $14.99</a>
-            <a class="btn btn-outline btn-lg" href="verify.html">Try Offline Receipt Verifier</a>
+            <a class="btn btn-outline btn-lg" href="verify.html">Try Offline Verifier</a>
           </div>
           <p class="hero-meta">
             One-time purchase · Zero subscriptions · macOS 13+ Apple Silicon · 0 network entitlements · 0 TCC permissions
@@ -76,7 +76,7 @@
           </div>
           <div class="editor-footer" style="padding-top:6px;padding-bottom:8px;opacity:0.82;">
             <span>Emergency exit in app: Ctrl+Opt+Cmd+Esc twice</span>
-            <span class="mono">Iowan Old Style · SHA-256 chain</span>
+            <span class="mono">Iowan Old Style · Local writing record</span>
           </div>
         </div>
       </div>
@@ -86,8 +86,8 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Workflow</span>
-          <h2>Three steps from blank page to sealed draft</h2>
-          <p>No accounts, no cloud sync, no browser extensions. Just a native macOS window that gets out of your way.</p>
+          <h2>Three steps from blank page to finished draft</h2>
+          <p>No accounts, no cloud sync, no browser extensions. Just a native macOS window that keeps you writing—and backs you up if anyone questions whether AI wrote it.</p>
         </div>
         <div class="grid-3">
           <article class="card">
@@ -102,10 +102,17 @@
           </article>
           <article class="card">
             <span class="step-num">03</span>
-            <h3>Finish in Flow &amp; Save Plain Text</h3>
-            <p>Reaching your goal unlocks the screen smoothly without kicking you out mid-sentence. Save plain <code>.md</code> / <code>.txt</code> files directly (Obsidian/Git write-through), copy text in one click, or export an optional <code>.pdf</code> / <code>.json</code> SHA-256 proof.</p>
+            <h3>Save Plain Text — Or Share Proof</h3>
+            <p>Reaching your goal unlocks the screen smoothly without kicking you out mid-sentence. Save plain <code>.md</code> / <code>.txt</code> files directly (Obsidian/Git write-through), copy text in one click, or export an optional offline writing record (<code>.pdf</code> / <code>.json</code>) showing time spent and <code>0%</code> copy-paste.</p>
           </article>
         </div>
+
+        <aside class="callout" style="margin-top:28px;" aria-label="Why an offline writing record matters">
+          <h3>Why an offline writing record? (Google Docs history, without the cloud)</h3>
+          <p>
+            AI detectors regularly false-flag human writing. In Google Docs you can point to cloud edit history, but in local Markdown editors you only have a finished file. SealDraft acts like a private flight recorder for honest writers: it logs session duration, typing pace, and whether anything was pasted—then binds that log to your exact file locally. If a professor, editor, or client ever asks, you can attach a clean PDF report showing you typed it by hand without uploading a single word.
+          </p>
+        </aside>
 
         <div class="subsection-head" id="writer-craft">
           <span class="eyebrow">Writer Craft</span>
@@ -114,8 +121,8 @@
         </div>
         <div class="grid-2">
           <article class="card">
-            <h3>Pure Human &amp; First-Draft Modes</h3>
-            <p>Enable optional <strong>Paste Block</strong> to guarantee <code>0%</code> pasted in your SHA-256 provenance receipt, or toggle <strong>No-Backspace</strong> forward-only drafting to silence your inner editor until the words are down.</p>
+            <h3>Paste Block &amp; First-Draft Modes</h3>
+            <p>Enable optional <strong>Paste Block</strong> to guarantee <code>0%</code> pasted in your writing record, or toggle <strong>No-Backspace</strong> forward-only drafting to silence your inner editor until the words are down.</p>
           </article>
           <article class="card">
             <h3>Editorial Zen Writing Craft</h3>
