@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SealDraft — Offline macOS Focus Editor &amp; Proof of Human Writing</title>
-  <meta name="description" content="100% offline native macOS focus editor in pure safe Rust and AppKit. Lock out distractions until your word or time goal is met, then save plain Markdown with an optional offline record proving you typed it by hand.">
+  <meta name="description" content="100% offline native macOS focus editor. Lock out distractions until your word or time goal is met, then save plain Markdown with an optional offline record proving you typed it by hand.">
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -33,7 +33,7 @@
         <div>
           <div class="hero-brand-lockup">
             <img class="hero-app-icon" src="assets/icon.svg" alt="SealDraft macOS application icon" width="58" height="58">
-            <span class="eyebrow">100% Offline macOS Focus Editor · Pure Safe Rust + Native AppKit</span>
+            <span class="eyebrow">100% Offline macOS Focus Editor · Native &amp; Private</span>
           </div>
           <h1>Lock out distractions. Finish the draft. Prove you wrote it by hand.</h1>
           <p class="hero-lead">
@@ -44,7 +44,7 @@
             <a class="btn btn-outline btn-lg" href="verify.html">Try Offline Verifier</a>
           </div>
           <p class="hero-meta">
-            One-time purchase · Zero subscriptions · macOS 13+ Apple Silicon · 0 network entitlements · 0 TCC permissions
+            One-time purchase · Zero subscriptions · macOS 13+ Apple Silicon · No internet access · No extra permissions
           </p>
         </div>
 
@@ -143,43 +143,38 @@
     <section id="architecture" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Verifiable Privacy &amp; Architecture</span>
-          <h2>Built so you do not have to trust our promises</h2>
-          <p>Inspect the signed macOS binary yourself with standard Apple developer tools.</p>
+          <span class="eyebrow">Privacy &amp; Reliability</span>
+          <h2>Private by design — not just by promise</h2>
+          <p>Your words stay on your Mac, the app needs no invasive permissions, and your drafts survive crashes or power loss.</p>
         </div>
         <div class="grid-2">
           <article class="card">
-            <h3>0 Network Entitlements</h3>
-            <p>The App Sandbox excludes both network.client and network.server. The binary links zero networking frameworks and phones home zero bytes.</p>
+            <h3>100% Offline (No Internet Access)</h3>
+            <p>SealDraft cannot connect to the internet at all. No accounts, no cloud sync, no analytics, and zero background traffic ever leave your Mac.</p>
           </article>
           <article class="card">
-            <h3>0 TCC Permissions</h3>
-            <p>Never asks for Accessibility, Input Monitoring, Screen Recording, or Full Disk Access. Only user-selected file read/write via macOS Open and Save panels.</p>
+            <h3>No Invasive Permissions</h3>
+            <p>Never asks for Screen Recording, Accessibility, Keyboard Monitoring, or Full Disk Access. It can only read or save the exact file you pick.</p>
           </article>
           <article class="card">
-            <h3>Pure Safe Rust Core</h3>
-            <p>sealdraft-core is compiled with #![forbid(unsafe_code)], zero external crates, and zero runtime .unwrap() calls—handling SHA-256, JSON, FSM, and crash-safe atomic autosave (temp + fsync + rename + dir fsync).</p>
+            <h3>Fast, Native &amp; Built Not to Crash</h3>
+            <p>Built as a lightweight native Mac app with a memory-safe core and zero third-party add-ons—so it launches instantly, stays rock-solid, and saves safely even if power cuts out.</p>
           </article>
           <article class="card">
             <h3>Always-Safe Emergency Exit</h3>
-            <p>Press Ctrl+Opt+Cmd+Esc twice within 5 seconds (or click Exit Early twice; Esc cancels) at any time to flush an atomic autosave and leave cleanly to the summary screen.</p>
+            <p>Press Ctrl+Opt+Cmd+Esc twice within 5 seconds (or click Exit Early twice; Esc cancels) at any time to save your draft safely and leave the lock screen.</p>
           </article>
         </div>
 
-        <div class="code-panel">
-          <div class="code-panel-head">
-            <span>Verify binary zero-network architecture &amp; offline receipts in Terminal</span>
-            <button class="btn-copy" type="button" data-copy-target="cli-verify-snippet">Copy commands</button>
+        <div class="doc-card" style="margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;">
+          <div style="max-width:660px;">
+            <span class="eyebrow">For Developers &amp; Security Audits</span>
+            <h3 style="margin:8px 0 6px;font-family:var(--font-serif);font-size:21px;color:var(--teal-deep);">Want to verify the technical architecture yourself?</h3>
+            <p style="margin:0;color:var(--ink-soft);">
+              Inspect the pure safe Rust core (<code>#![forbid(unsafe_code)]</code>, zero external crates), crash-safe <code>fsync</code> autosave, App Sandbox rules, and copy-ready <code>otool</code> / <code>codesign</code> Terminal checks.
+            </p>
           </div>
-          <pre id="cli-verify-snippet"># 1. Confirm zero networking frameworks &amp; zero network entitlements
-otool -L /Applications/SealDraft.app/Contents/MacOS/SealDraft
-codesign -d --entitlements - /Applications/SealDraft.app
-
-# 2. Verify a provenance receipt + draft 100% offline from CLI
-sealdraft-verify session.receipt.json --document draft.md
-
-# Or verify receipt JSON via stdin with the sandboxed app binary:
-cat session.receipt.json | /Applications/SealDraft.app/Contents/MacOS/SealDraft --verify-receipt -</pre>
+          <a class="btn btn-outline" href="privacy.html#technical">Technical Details &amp; Audit Commands</a>
         </div>
       </div>
     </section>
@@ -301,7 +296,7 @@ cat session.receipt.json | /Applications/SealDraft.app/Contents/MacOS/SealDraft 
               <p class="price-sub">One-time purchase · Family Sharing &amp; automatic updates</p>
               <ul class="check-list">
                 <li><span class="check-mark">✓</span><span>Installed and updated automatically via the Mac App Store</span></li>
-                <li><span class="check-mark">✓</span><span>Identical zero-network App Sandbox binary &amp; pure safe Rust core</span></li>
+                <li><span class="check-mark">✓</span><span>Identical 100% offline native Mac app (no internet, no tracking)</span></li>
                 <li><span class="check-mark">✓</span><span>Soft inline Markdown, Dark / Sepia / Light themes, offline procedural sound &amp; crash recovery</span></li>
                 <li><span class="check-mark">✓</span><span>Menu Bar Quick-Start, local 14-day streak, Obsidian/Git write-through &amp; <code>.json</code> / <code>.md</code> / <code>.pdf</code> receipts</span></li>
               </ul>
@@ -369,7 +364,7 @@ cat session.receipt.json | /Applications/SealDraft.app/Contents/MacOS/SealDraft 
               <span class="faq-chevron" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel">
-              SealDraft writes atomic local autosave files (temp file + <code>fsync</code> + atomic rename + directory <code>fsync</code>) inside its sandboxed Application Support container. On next launch, a recovery banner lets you restore your exact draft.
+              SealDraft continuously writes your draft to a separate temporary copy on disk before replacing the previous version, so even a sudden power cut leaves your last saved text intact. On next launch, a recovery banner lets you restore it in one click (<a href="privacy.html#technical">see technical details</a>).
             </div>
           </div>
 

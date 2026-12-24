@@ -79,6 +79,29 @@
         <p>
           This static website uses zero cookies, zero client-side analytics pixels, and zero third-party CDNs. The <a href="verify.html">Offline Receipt Verifier</a> computes SHA-256 hashes strictly inside your browser via WebCrypto <code>SubtleCrypto</code> and uploads zero bytes.
         </p>
+        <h2 id="technical">For Developers &amp; Security Audits (Technical Architecture)</h2>
+        <p>
+          <strong>Pure Safe Rust Core (<code>sealdraft-core</code>):</strong> Compiled with <code>#![forbid(unsafe_code)]</code>, zero external crates, and zero runtime <code>.unwrap()</code> calls. It implements the session state machine, Unicode word counting, SHA-256 hashing, strict RFC 8259 JSON parsing, and crash-safe atomic autosave (<code>temp + fsync + rename + dir fsync</code>).
+        </p>
+        <p>
+          <strong>Native macOS AppKit UI:</strong> Built directly on Apple AppKit for macOS 13.0+ Apple Silicon with zero Electron/WebView overhead and zero third-party SDKs. You can verify zero networking frameworks, sandbox entitlements, and offline receipts directly in Terminal:
+        </p>
+        <div class="code-panel" style="margin:14px 0 18px;">
+          <div class="code-panel-head">
+            <span>Verify binary zero-network architecture &amp; offline receipts in Terminal</span>
+            <button class="btn-copy" type="button" data-copy-target="cli-verify-snippet">Copy commands</button>
+          </div>
+          <pre id="cli-verify-snippet"># 1. Confirm zero networking frameworks &amp; zero network entitlements
+otool -L /Applications/SealDraft.app/Contents/MacOS/SealDraft
+codesign -d --entitlements - /Applications/SealDraft.app
+
+# 2. Verify a writing record + draft 100% offline from CLI
+sealdraft-verify session.receipt.json --document draft.md
+
+# Or verify via stdin with the sandboxed app binary:
+cat session.receipt.json | /Applications/SealDraft.app/Contents/MacOS/SealDraft --verify-receipt -</pre>
+        </div>
+
         <p style="margin-bottom:0;">
           <em>This statement applies to SealDraft 0.1.0. For privacy questions, see <a href="support.html">Support</a>.</em>
         </p>
@@ -96,5 +119,6 @@
       </nav>
     </div>
   </footer>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
