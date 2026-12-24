@@ -320,22 +320,22 @@
     document.getElementById("btn-demo-valid").addEventListener("click", async () => {
       receiptInput.value = DEMO_RECEIPT;
       docInput.value = DEMO_DRAFT;
-      receiptMeta.textContent = "Loaded genuine sealdraft-core demo receipt (7 events, 0% paste).";
+      receiptMeta.textContent = "Loaded genuine demo writing record (7 bursts, 0% pasted).";
       docMeta.textContent = "Loaded exact matching demo draft (48 words).";
       await runVerification();
     });
     document.getElementById("btn-demo-tampered").addEventListener("click", async () => {
       receiptInput.value = DEMO_RECEIPT;
       docInput.value = TAMPERED_DRAFT;
-      receiptMeta.textContent = "Loaded valid demo receipt — paired with a tampered draft.";
-      docMeta.textContent = "Tampered draft: changed 'forty minutes' -> 'ninety minutes' (same word count, broken SHA-256).";
+      receiptMeta.textContent = "Loaded valid demo writing record — paired with an altered draft.";
+      docMeta.textContent = "Altered draft: changed 'forty minutes' -> 'ninety minutes' (same word count, so the fingerprint breaks).";
       await runVerification();
     });
     document.getElementById("btn-clear").addEventListener("click", () => {
       receiptInput.value = "";
       docInput.value = "";
-      receiptMeta.textContent = "Cleared. Drop a .receipt.json file or paste raw JSON.";
-      docMeta.textContent = "Leave empty to verify the hash chain and terminal seal only.";
+      receiptMeta.textContent = "Cleared. Drop a .receipt.json file or paste its text here.";
+      docMeta.textContent = "Leave empty to check the writing record alone; add the draft to confirm the exact file matches.";
       resultCard.hidden = true;
     });
   </script>
