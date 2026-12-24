@@ -44,6 +44,7 @@ code, pre, .mono { font-family: var(--font-mono); }
 
 .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 .container-narrow { max-width: 860px; }
+[id] { scroll-margin-top: 88px; }
 
 /* --- Top Navigation --- */
 .site-header {
