@@ -158,7 +158,7 @@
           </article>
           <article class="card">
             <h3>Pure Safe Rust Core</h3>
-            <p>sealdraft-core is compiled with #![forbid(unsafe_code)], zero external crates, and zero runtime .unwrap() calls—handling SHA-256, JSON, FSM, and atomic autosave.</p>
+            <p>sealdraft-core is compiled with #![forbid(unsafe_code)], zero external crates, and zero runtime .unwrap() calls—handling SHA-256, JSON, FSM, and crash-safe atomic autosave (temp + fsync + rename + dir fsync).</p>
           </article>
           <article class="card">
             <h3>Always-Safe Emergency Exit</h3>
@@ -205,52 +205,52 @@ cat session.receipt.json | /Applications/SealDraft.app/Contents/MacOS/SealDraft 
             </thead>
             <tbody>
               <tr>
-                <td>Full-screen goal lock (Words / Minutes / Both / Either)</td>
-                <td class="col-highlight">Yes (multi-display + Menu Bar Quick-Start + safe exit)</td>
-                <td>Yes (strict OS-level lock)</td>
+                <td>Lock screens until your goal is done</td>
+                <td class="col-highlight">Yes (all displays, words or time, safe exit)</td>
+                <td>Yes (locks computer)</td>
                 <td>No (focus highlight only)</td>
                 <td>No</td>
               </tr>
               <tr>
-                <td>Pure Human &amp; First-Draft modes (Paste Block, No-Backspace)</td>
-                <td class="col-highlight">Yes (optional 0% pasted lock + forward-only drafting)</td>
+                <td>Anti-editing &amp; Paste Block modes</td>
+                <td class="col-highlight">Yes (block copy-paste &amp; optional No-Backspace)</td>
                 <td>No</td>
                 <td>No</td>
                 <td>No</td>
               </tr>
               <tr>
-                <td>Editorial Zen (Typewriter, Focus Paragraph, Soft Markdown, Sound)</td>
-                <td class="col-highlight">Yes (all built in + offline procedural sound &amp; Obsidian/Git write-through)</td>
+                <td>Distraction-free writing tools</td>
+                <td class="col-highlight">Yes (Typewriter, Focus mode, ambient sound, plain .md files)</td>
                 <td>Plain text only</td>
-                <td>Yes (Focus + Syntax, no procedural sound)</td>
+                <td>Yes (Focus &amp; Markdown, no sound)</td>
                 <td>No</td>
               </tr>
               <tr>
-                <td>Offline human-typed writing record + verifier</td>
-                <td class="col-highlight">Yes (.json, .md, .pdf + CLI &amp; WebCrypto)</td>
+                <td>Proof you typed it by hand</td>
+                <td class="col-highlight">Yes (optional offline PDF &amp; browser check)</td>
                 <td>No</td>
-                <td>No (manual Authorship marks)</td>
-                <td>Cloud version history only</td>
+                <td>No (manual tags only)</td>
+                <td>Cloud history only</td>
               </tr>
               <tr>
-                <td>Zero network entitlements &amp; zero TCC permissions</td>
-                <td class="col-highlight">Yes (App Sandbox, verifiable via otool)</td>
-                <td>Requires system privileges</td>
-                <td>Uses iCloud / network entitlements</td>
-                <td>Cloud-hosted</td>
+                <td>Works 100% offline, zero permissions</td>
+                <td class="col-highlight">Yes (no internet, no account, no extra macOS permissions)</td>
+                <td>Needs extra macOS permissions</td>
+                <td>Syncs via iCloud</td>
+                <td>Requires cloud account</td>
               </tr>
               <tr>
-                <td>Atomic crash-safe local autosave</td>
-                <td class="col-highlight">Yes (temp + fsync + rename + dir fsync)</td>
-                <td>Local save</td>
-                <td>Standard macOS document save</td>
+                <td>Crash-safe autosave &amp; instant recovery</td>
+                <td class="col-highlight">Yes (survives app crashes &amp; sudden power loss)</td>
+                <td>Basic local save</td>
+                <td>Standard macOS autosave</td>
                 <td>Cloud autosave</td>
               </tr>
               <tr>
-                <td>Pricing model</td>
-                <td class="col-highlight">$14.99 one-time</td>
+                <td>Price</td>
+                <td class="col-highlight">$14.99 once</td>
                 <td>Free / $10 Pro</td>
-                <td>$49.99 one-time</td>
+                <td>$49.99 once</td>
                 <td>Free (Google account)</td>
               </tr>
             </tbody>
