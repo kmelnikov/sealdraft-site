@@ -33,12 +33,12 @@
         <span class="eyebrow">100% Local in Your Browser — Zero Uploads</span>
         <h1>Offline Writing Record Verifier</h1>
         <p class="hero-lead" style="max-width:740px;">
-          Check whether a draft was typed by hand without copy-paste and stayed untouched after the session. Drop a SealDraft <code>.receipt.json</code> and optional <code>.md</code> / <code>.txt</code> draft below—verification runs locally in your browser via WebCrypto SHA-256 and nothing ever leaves your device.
+          Check whether a draft was typed by hand, how long it took, and whether anything was pasted or edited after the session. Everything runs privately inside your browser—your document never leaves your computer.
         </p>
 
         <div class="verifier-toolbar">
-          <button id="btn-demo-valid" class="btn btn-secondary" type="button">Load Valid Demo Receipt</button>
-          <button id="btn-demo-tampered" class="btn btn-outline" type="button">Load Tampered Demo Receipt</button>
+          <button id="btn-demo-valid" class="btn btn-secondary" type="button">Try Valid Example</button>
+          <button id="btn-demo-tampered" class="btn btn-outline" type="button">Try Altered Example</button>
           <button id="btn-clear" class="btn btn-ghost" type="button">Clear</button>
         </div>
 
@@ -49,8 +49,8 @@
               <label class="file-label" for="receipt-file">Choose file…</label>
               <input id="receipt-file" class="file-input-hidden" type="file" accept=".json,application/json,text/plain">
             </div>
-            <textarea id="receipt-input" class="verifier-textarea" spellcheck="false" placeholder="Drop a .receipt.json file here or paste JSON directly…"></textarea>
-            <div id="receipt-file-meta" class="file-meta">Drag &amp; drop a .receipt.json file or paste raw JSON. Strict RFC 8259 duplicate-key rejection enabled.</div>
+            <textarea id="receipt-input" class="verifier-textarea" spellcheck="false" placeholder="Drop the .receipt.json file shared by the writer, or paste its text here…"></textarea>
+            <div id="receipt-file-meta" class="file-meta">Checks session timing, typing pace, paste percentage, and detects any manual edits to the record.</div>
           </div>
 
           <div id="doc-drop-zone" class="drop-zone">
@@ -59,14 +59,14 @@
               <label class="file-label" for="doc-file">Choose file…</label>
               <input id="doc-file" class="file-input-hidden" type="file" accept=".md,.txt,text/markdown,text/plain">
             </div>
-            <textarea id="doc-input" class="verifier-textarea" spellcheck="false" placeholder="Optional: drop or paste the matching UTF-8 draft to verify final_document_sha256 and Unicode word count…"></textarea>
-            <div id="doc-file-meta" class="file-meta">Leave empty to verify the hash chain and terminal seal only.</div>
+            <textarea id="doc-input" class="verifier-textarea" spellcheck="false" placeholder="Optional: drop or paste the matching .md / .txt draft to confirm not a single word was changed after the session…"></textarea>
+            <div id="doc-file-meta" class="file-meta">Leave empty to check the writing record alone; add the draft to confirm the exact file matches.</div>
           </div>
         </div>
 
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
-          <button id="btn-verify" class="btn btn-primary btn-lg" type="button">Verify Receipt Offline</button>
-          <span class="file-meta" style="margin:0;">Matches <code>sealdraft-verify &lt;receipt.json&gt; [--document &lt;draft.md&gt;]</code> &amp; <code>SealDraft --verify-receipt -</code></span>
+          <button id="btn-verify" class="btn btn-primary btn-lg" type="button">Check Writing Record</button>
+          <span class="file-meta" style="margin:0;">100% private in your browser · No account or SealDraft app needed to verify</span>
         </div>
 
         <section id="result-card" class="result-card" aria-live="polite" hidden>
@@ -100,10 +100,51 @@
           <dl id="hash-list" class="hash-list"></dl>
         </section>
 
-        <aside class="callout" style="margin-top:32px;">
-          <h3>Prefer command-line verification?</h3>
+        <section style="margin-top:44px;" aria-label="How verification works and why it is useful">
+          <div class="section-head" style="margin-bottom:22px;">
+            <span class="eyebrow">In Plain English</span>
+            <h2 style="font-size:28px;">How verification works &amp; why it helps</h2>
+            <p>Think of it like a sealed receipt for a writing session—similar to Google Docs edit history, except your draft stays 100% on your Mac.</p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <span class="step-num">01</span>
+              <h3>SealDraft watches the process, not your private text</h3>
+              <p>While you write, SealDraft quietly counts how long you wrote, your typing bursts, and whether any text was pasted. Your actual words are never stored inside the record.</p>
+            </article>
+            <article class="card">
+              <span class="step-num">02</span>
+              <h3>It creates a tamper-evident fingerprint</h3>
+              <p>When you finish, SealDraft links that session timeline to a unique digital fingerprint of your draft. Changing even one word in the file—or editing a number in the record—breaks the match.</p>
+            </article>
+            <article class="card">
+              <span class="step-num">03</span>
+              <h3>Anyone can check it in 5 seconds</h3>
+              <p>A teacher, editor, or client drops the record and draft onto this page (no app install, no login, no upload) and sees immediately if the file matches and whether <code>0%</code> was copy-pasted.</p>
+            </article>
+          </div>
+
+          <div class="grid-2" style="margin-top:18px;">
+            <article class="card">
+              <h3>When this is actually useful</h3>
+              <p>
+                <strong>False AI-detector flags:</strong> Automated AI checkers often mislabel careful human prose. Showing a clean writing record—real duration, natural pace, and <code>0%</code> copy-paste—gives students, freelancers, and journalists concrete backup without switching to cloud editors.
+              </p>
+            </article>
+            <article class="card">
+              <h3>What it honestly does (and does not) prove</h3>
+              <p>
+                It proves the draft matches the exact text typed during that SealDraft session with no hidden paste dumps or post-session edits. It does <strong>not</strong> record your screen or stop someone from manually re-typing text off a phone—it is a private backup for honest writers, not surveillance.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <aside class="callout" style="margin-top:28px;">
+          <h3>For technical users: command-line verification</h3>
           <p>
-            Use the companion non-sandboxed CLI bundled in the Direct DMG:
+            Everything above uses your browser's built-in WebCrypto SHA-256 engine with byte-for-byte parity to <code>sealdraft-core</code>. You can also verify from Terminal with the Direct DMG CLI:
             <code>sealdraft-verify session.receipt.json --document draft.md</code>,
             or pipe stdin into the sandboxed app binary:
             <code>cat session.receipt.json | /Applications/SealDraft.app/Contents/MacOS/SealDraft --verify-receipt -</code>

@@ -314,13 +314,13 @@ cat session.receipt.json | /Applications/SealDraft.app/Contents/MacOS/SealDraft 
 
         <div class="doc-card" style="margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;">
           <div style="max-width:640px;">
-            <span class="eyebrow">Zero-Upload Browser Verifier</span>
-            <h3 style="margin:10px 0 6px;font-family:var(--font-serif);font-size:24px;color:var(--teal-deep);">Received a SealDraft receipt? Verify it right here.</h3>
+            <span class="eyebrow">Free Browser Check · Zero Uploads</span>
+            <h3 style="margin:10px 0 6px;font-family:var(--font-serif);font-size:24px;color:var(--teal-deep);">How verification works — for editors, clients, and teachers</h3>
             <p style="margin:0;color:var(--ink-soft);">
-              Our standalone WebCrypto SHA-256 verifier replays the entire hash chain, checks the genesis and terminal seal hashes, and matches your draft's SHA-256 and Unicode word count—100% locally in your browser.
+              Anyone you share your draft with can check your writing record in seconds without installing SealDraft or uploading your text. They drop your <code>.receipt.json</code> and draft into the verifier to confirm how long you wrote, that <code>0%</code> was copy-pasted, and that the file wasn't altered after you finished.
             </p>
           </div>
-          <a class="btn btn-outline btn-lg" href="verify.html">Open Offline Receipt Verifier</a>
+          <a class="btn btn-outline btn-lg" href="verify.html">Try Offline Verifier</a>
         </div>
       </div>
     </section>
@@ -345,21 +345,21 @@ cat session.receipt.json | /Applications/SealDraft.app/Contents/MacOS/SealDraft 
 
           <div class="faq-item">
             <button class="faq-trigger" type="button" aria-expanded="false">
-              <span>Does the provenance receipt contain my actual writing or keystrokes?</span>
+              <span>Does the writing record save my actual text or keystrokes?</span>
               <span class="faq-chevron" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel">
-              Never. Receipts contain only aggregate counts (inserted/deleted characters, word count snapshots, monotonic elapsed timestamps, paste ratio, WPM) and SHA-256 hashes. Neither your prose nor individual keystrokes are stored in the receipt or session history.
+              Never. It saves only summary numbers (time spent, writing pace, words added, and how much was pasted) plus a digital fingerprint (SHA-256) of your finished draft. Neither your prose nor individual keystrokes are stored inside the record.
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-trigger" type="button" aria-expanded="false">
-              <span>Does the browser verifier upload my receipt or draft to a server?</span>
+              <span>Does checking a writing record upload my draft anywhere?</span>
               <span class="faq-chevron" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel">
-              No. <a href="verify.html">verify.html</a> runs pure JavaScript with the browser's built-in <code>SubtleCrypto</code> SHA-256 API. You can disconnect Wi-Fi after loading the page and verification works identically—or run <code>sealdraft-verify</code> (or pipe stdin to <code>SealDraft --verify-receipt -</code>) in Terminal.
+              No. <a href="verify.html">verify.html</a> runs 100% inside your own browser using its built-in <code>SubtleCrypto</code> engine. You can even turn off Wi-Fi after loading the page and it works identically—or verify in Terminal via <code>sealdraft-verify</code> (or <code>SealDraft --verify-receipt -</code>).
             </div>
           </div>
 
