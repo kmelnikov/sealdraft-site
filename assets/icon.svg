@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="SealDraft macOS App Icon">
+  <defs>
+    <linearGradient id="tileBg" x1="18%" y1="6%" x2="82%" y2="94%">
+      <stop offset="0%" stop-color="#183642"/>
+      <stop offset="48%" stop-color="#132B37"/>
+      <stop offset="100%" stop-color="#0E1F2A"/>
+    </linearGradient>
+    <radialGradient id="tileGlow" cx="31%" cy="27%" r="54%">
+      <stop offset="0%" stop-color="#38808C" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#183642" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="paperGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCF8EF"/>
+      <stop offset="65%" stop-color="#F6EFE1"/>
+      <stop offset="100%" stop-color="#EDE3D0"/>
+    </linearGradient>
+    <linearGradient id="waxOuter" x1="20%" y1="10%" x2="80%" y2="92%">
+      <stop offset="0%" stop-color="#E26044"/>
+      <stop offset="52%" stop-color="#C84B31"/>
+      <stop offset="100%" stop-color="#9A301B"/>
+    </linearGradient>
+    <linearGradient id="waxWell" x1="20%" y1="10%" x2="80%" y2="92%">
+      <stop offset="0%" stop-color="#942D19"/>
+      <stop offset="65%" stop-color="#B83F26"/>
+      <stop offset="100%" stop-color="#CC4E33"/>
+    </linearGradient>
+    <filter id="paperShadow" x="-16%" y="-12%" width="136%" height="136%">
+      <feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#000000" flood-opacity="0.44"/>
+    </filter>
+    <filter id="sealShadow" x="-22%" y="-18%" width="144%" height="148%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000000" flood-opacity="0.44"/>
+    </filter>
+    <filter id="nibShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#5F160A" flood-opacity="0.55"/>
+    </filter>
+    <clipPath id="tileClip">
+      <rect x="64" y="64" width="896" height="896" rx="206" ry="206"/>
+    </clipPath>
+    <mask id="nibCutout">
+      <rect x="0" y="0" width="1024" height="1024" fill="#FFFFFF"/>
+      <rect x="691.25" y="676" width="5.5" height="70" fill="#000000"/>
+      <circle cx="694" cy="752" r="12" fill="#000000"/>
+      <path d="M 688.5 758 L 699.5 758 L 703 782 L 685 782 Z" fill="#000000"/>
+    </mask>
+  </defs>
+
+  <!-- Squircle Tile -->
+  <g clip-path="url(#tileClip)">
+    <rect x="64" y="64" width="896" height="896" fill="url(#tileBg)"/>
+    <rect x="64" y="64" width="896" height="896" fill="url(#tileGlow)"/>
+  </g>
+  <rect x="65" y="65" width="894" height="894" rx="205" ry="205" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="2"/>
+
+  <!-- Parchment Draft Page -->
+  <g filter="url(#paperShadow)">
+    <rect x="226" y="192" width="504" height="608" rx="44" ry="44" fill="url(#paperGrad)"/>
+  </g>
+  <rect x="227" y="193" width="502" height="606" rx="43" ry="43" fill="none" stroke="#DACCB4" stroke-opacity="0.85" stroke-width="2"/>
+
+  <!-- Editorial Draft Lines + Active Caret -->
+  <rect x="298" y="292" width="236" height="28" rx="14" fill="#183642" fill-opacity="0.90"/>
+  <rect x="298" y="376" width="356" height="22" rx="11" fill="#2C4956" fill-opacity="0.70"/>
+  <rect x="298" y="442" width="330" height="22" rx="11" fill="#2C4956" fill-opacity="0.70"/>
+  <rect x="298" y="508" width="204" height="22" rx="11" fill="#2C4956" fill-opacity="0.70"/>
+  <rect x="516" y="502" width="7" height="34" rx="3.5" fill="#2C9284" fill-opacity="0.95"/>
+
+  <!-- Crimson-Coral Scalloped Wax Seal -->
+  <g filter="url(#sealShadow)">
+    <path fill="url(#waxOuter)" stroke="#F8A28A" stroke-opacity="0.42" stroke-width="2.5" d="
+      M 833.47 750.00
+      C 833.47 764.60, 825.84 776.42, 822.12 789.84
+      C 818.40 803.26, 819.72 817.46, 811.08 829.20
+      C 802.44 840.94, 789.18 846.62, 777.82 855.72
+      C 766.46 864.82, 758.92 877.12, 745.40 881.82
+      C 731.88 886.52, 718.04 883.14, 703.84 885.64
+      C 689.64 888.14, 676.34 893.80, 662.28 890.02
+      C 648.22 886.24, 637.82 875.88, 624.84 869.62
+      C 611.86 863.36, 597.48 861.20, 587.64 850.56
+      C 577.80 839.92, 575.40 825.72, 568.52 813.06
+      C 561.64 800.40, 551.84 790.26, 550.28 775.88
+      C 548.72 761.50, 555.02 748.86, 556.08 734.48
+      C 557.14 720.10, 552.76 706.42, 559.08 693.36
+      C 565.40 680.30, 577.78 672.32, 586.98 661.18
+      C 596.18 650.04, 601.18 636.32, 613.94 629.52
+      C 626.70 622.72, 640.96 623.94, 654.44 619.44
+      C 667.92 614.94, 679.76 607.06, 694.00 607.06
+      C 708.24 607.06, 720.08 614.94, 733.56 619.44
+      C 747.04 623.94, 761.30 622.72, 774.06 629.52
+      C 786.82 636.32, 791.82 650.04, 801.02 661.18
+      C 810.22 672.32, 822.60 680.30, 828.92 693.36
+      C 835.24 706.42, 830.86 720.10, 831.92 734.48
+      C 832.54 741.80, 833.47 745.20, 833.47 750.00 Z
+    "/>
+  </g>
+
+  <!-- Recessed Inner Wax Stamp Well -->
+  <circle cx="694" cy="750" r="102" fill="url(#waxWell)" stroke="#701E0E" stroke-opacity="0.65" stroke-width="3"/>
+  <circle cx="694" cy="750" r="92" fill="none" stroke="#FCEAD8" stroke-opacity="0.40" stroke-width="2.5"/>
+
+  <!-- Fountain Pen Nib + Keyhole Emblem -->
+  <g filter="url(#nibShadow)">
+    <g mask="url(#nibCutout)" fill="#FDF6EA">
+      <path d="M 694 678 C 716 706, 742 732, 742 752 L 724 796 L 664 796 L 646 752 C 646 732, 672 706, 694 678 Z"/>
+      <rect x="666" y="802" width="56" height="14" rx="5"/>
+    </g>
+  </g>
+</svg>

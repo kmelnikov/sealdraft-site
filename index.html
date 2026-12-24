@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SealDraft — Offline macOS Focus Editor &amp; SHA-256 Provenance Receipts</title>
+  <meta name="description" content="100% offline native macOS focus editor in pure safe Rust and AppKit. Lock out distractions until your word or time goal is met, then export your draft with a verifiable SHA-256 provenance receipt.">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/icon.svg" alt="SealDraft icon" width="34" height="34">
+        <span>SealDraft</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="verify.html">Verify Receipt</a>
+        <a href="#pricing">Pricing</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary" href="#pricing">Download for macOS</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-brand-lockup">
+            <img class="hero-app-icon" src="assets/icon.svg" alt="SealDraft macOS application icon" width="58" height="58">
+            <span class="eyebrow">100% Offline macOS Focus Editor · Pure Safe Rust + Native AppKit</span>
+          </div>
+          <h1>Lock out distractions. Finish the draft. Seal the proof.</h1>
+          <p class="hero-lead">
+            Set a word or time goal, enter a calm full-screen writing shield across all displays, and export your Markdown draft alongside a verifiable local SHA-256 provenance receipt.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="#pricing">Get SealDraft — $14.99</a>
+            <a class="btn btn-outline btn-lg" href="verify.html">Try Offline Receipt Verifier</a>
+          </div>
+          <p class="hero-meta">
+            One-time purchase · Zero subscriptions · macOS 13+ Apple Silicon · 0 network entitlements · 0 TCC permissions
+          </p>
+        </div>
+
+        <div id="hero-editor-shell" class="editor-shell" data-theme="dark" aria-label="Interactive SealDraft focus editor preview">
+          <div class="editor-topbar">
+            <div class="editor-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Focus Shield Preview · Try typing below</span>
+            </div>
+            <div class="theme-switcher" role="group" aria-label="Editor theme">
+              <button class="theme-btn is-active" type="button" data-theme-choice="dark" aria-pressed="true">Dark</button>
+              <button class="theme-btn" type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+              <button class="theme-btn" type="button" data-theme-choice="sepia" aria-pressed="false">Sepia</button>
+            </div>
+          </div>
+          <div class="editor-progress-track" aria-hidden="true">
+            <div id="editor-progress-fill" class="editor-progress-fill"></div>
+          </div>
+          <div class="editor-canvas">
+            <label for="hero-editor-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Interactive focus draft preview</label>
+            <textarea id="hero-editor-input" class="editor-textarea" spellcheck="false">The hardest part of deep writing is the first five minutes before momentum takes over. Type a few words right here in this quiet margin and watch the native Unicode word counter and progress bar respond instantly.</textarea>
+          </div>
+          <div class="editor-footer">
+            <div class="editor-metrics">
+              <span id="editor-word-count">37 / 50</span>
+              <span id="editor-paste-count">pasted: 0 chars</span>
+            </div>
+            <span id="editor-goal-status" class="editor-goal-badge">13 words toward sprint goal</span>
+          </div>
+          <div class="editor-footer" style="padding-top:6px;padding-bottom:8px;opacity:0.82;">
+            <span>Emergency exit in app: Ctrl+Opt+Cmd+Esc twice</span>
+            <span class="mono">Iowan Old Style · SHA-256 chain</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Workflow</span>
+          <h2>Three steps from blank page to sealed draft</h2>
+          <p>No accounts, no cloud sync, no browser extensions. Just a native macOS window that gets out of your way.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="step-num">01</span>
+            <h3>Set Goal &amp; Lock In</h3>
+            <p>Pick Words, Minutes, Both, or Either—or start a 250w, 500w, or 15m sprint in two clicks from the macOS menu bar. Start blank or open an existing UTF-8 .md / .txt draft.</p>
+          </article>
+          <article class="card">
+            <span class="step-num">02</span>
+            <h3>Write Without Distractions</h3>
+            <p>Cover every connected display in Dark, Sepia, or Light with borderless auto-dimming chrome, Typewriter and Focus modes, optional Paste Block or No-Backspace, and atomic local autosave.</p>
+          </article>
+          <article class="card">
+            <span class="step-num">03</span>
+            <h3>Write Through &amp; Seal the Proof</h3>
+            <p>Update opened .md files directly (Obsidian/Git write-through), track your local 14-day streak, and export a .json, .md, or A4 .pdf SHA-256 provenance receipt.</p>
+          </article>
+        </div>
+
+        <div class="subsection-head" id="writer-craft">
+          <span class="eyebrow">Writer Craft</span>
+          <h2>Calm editorial focus, zero bloat</h2>
+          <p>Purpose-built tools for unbroken first drafts—every mode optional, keyboard-driven, and 100% offline.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Pure Human &amp; First-Draft Modes</h3>
+            <p>Enable optional <strong>Paste Block</strong> to guarantee <code>0%</code> pasted in your SHA-256 provenance receipt, or toggle <strong>No-Backspace</strong> forward-only drafting to silence your inner editor until the words are down.</p>
+          </article>
+          <article class="card">
+            <h3>Editorial Zen Writing Craft</h3>
+            <p>Soft inline Markdown styling keeps plain <code>.md</code> text untouched, paired with <strong>Typewriter Mode</strong> (<kbd>Cmd+Shift+T</kbd>), <strong>Focus Paragraph</strong> dimming (<kbd>Cmd+Shift+F</kbd>), live Dark / Sepia / Light cycling (<kbd>Cmd+Shift+L</kbd>), and borderless auto-dimming chrome.</p>
+          </article>
+          <article class="card">
+            <h3>100% Offline Procedural Sound</h3>
+            <p>Optional synthesized mechanical keystroke clicks (<kbd>Cmd+Shift+S</kbd>) and warm ambient brown noise (<kbd>Cmd+Shift+A</kbd>)—generated locally in real time with zero audio files, zero microphone permission, and zero network.</p>
+          </article>
+          <article class="card">
+            <h3>Menu Bar Quick-Start &amp; 14-Day Streak</h3>
+            <p>Launch a <code>250w</code>, <code>500w</code>, or <code>15m</code> sprint in two clicks from the macOS menu bar, track your local-only 14-day writing streak, and update opened <code>.md</code> files directly with Obsidian and Git write-through.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Verifiable Privacy &amp; Architecture</span>
+          <h2>Built so you do not have to trust our promises</h2>
+          <p>Inspect the signed macOS binary yourself with standard Apple developer tools.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3>0 Network Entitlements</h3>
+            <p>The App Sandbox excludes both network.client and network.server. The binary links zero networking frameworks and phones home zero bytes.</p>
+          </article>
+          <article class="card">
+            <h3>0 TCC Permissions</h3>
+            <p>Never asks for Accessibility, Input Monitoring, Screen Recording, or Full Disk Access. Only user-selected file read/write via macOS Open and Save panels.</p>
+          </article>
+          <article class="card">
+            <h3>Pure Safe Rust Core</h3>
+            <p>sealdraft-core is compiled with #![forbid(unsafe_code)], zero external crates, and zero runtime .unwrap() calls—handling SHA-256, JSON, FSM, and atomic autosave.</p>
+          </article>
+          <article class="card">
+            <h3>Always-Safe Emergency Exit</h3>
+            <p>Press Ctrl+Opt+Cmd+Esc twice within 3 seconds (or click Exit Early twice) at any time to flush an atomic autosave and leave cleanly to the summary screen.</p>
+          </article>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-panel-head">
+            <span>Verify binary zero-network architecture &amp; offline receipts in Terminal</span>
+            <button class="btn-copy" type="button" data-copy-target="cli-verify-snippet">Copy commands</button>
+          </div>
+          <pre id="cli-verify-snippet"># 1. Confirm zero networking frameworks &amp; zero network entitlements
+otool -L /Applications/SealDraft.app/Contents/MacOS/SealDraft
+codesign -d --entitlements - /Applications/SealDraft.app
+
+# 2. Verify a provenance receipt + draft 100% offline from CLI
+sealdraft-verify session.receipt.json --document draft.md
+
+# Or verify receipt JSON via stdin with the sandboxed app binary:
+cat session.receipt.json | /Applications/SealDraft.app/Contents/MacOS/SealDraft --verify-receipt -</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Honest Comparison</span>
+          <h2>How SealDraft compares</h2>
+          <p>Pick the tool that matches your actual constraint—no fake checkmarks.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th class="col-highlight">SealDraft</th>
+                <th>Cold Turkey Writer</th>
+                <th>iA Writer</th>
+                <th>Google Docs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Full-screen goal lock (Words / Minutes / Both / Either)</td>
+                <td class="col-highlight">Yes (multi-display + Menu Bar Quick-Start + safe exit)</td>
+                <td>Yes (strict OS-level lock)</td>
+                <td>No (focus highlight only)</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Pure Human &amp; First-Draft modes (Paste Block, No-Backspace)</td>
+                <td class="col-highlight">Yes (optional 0% pasted lock + forward-only drafting)</td>
+                <td>No</td>
+                <td>No</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Editorial Zen (Typewriter, Focus Paragraph, Soft Markdown, Sound)</td>
+                <td class="col-highlight">Yes (all built in + offline procedural sound &amp; Obsidian/Git write-through)</td>
+                <td>Plain text only</td>
+                <td>Yes (Focus + Syntax, no procedural sound)</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Offline SHA-256 provenance receipt + verifier</td>
+                <td class="col-highlight">Yes (.json, .md, .pdf + CLI &amp; WebCrypto)</td>
+                <td>No</td>
+                <td>No (manual Authorship marks)</td>
+                <td>Cloud version history only</td>
+              </tr>
+              <tr>
+                <td>Zero network entitlements &amp; zero TCC permissions</td>
+                <td class="col-highlight">Yes (App Sandbox, verifiable via otool)</td>
+                <td>Requires system privileges</td>
+                <td>Uses iCloud / network entitlements</td>
+                <td>Cloud-hosted</td>
+              </tr>
+              <tr>
+                <td>Atomic crash-safe local autosave</td>
+                <td class="col-highlight">Yes (temp + fsync + rename + dir fsync)</td>
+                <td>Local save</td>
+                <td>Standard macOS document save</td>
+                <td>Cloud autosave</td>
+              </tr>
+              <tr>
+                <td>Pricing model</td>
+                <td class="col-highlight">$14.99 one-time</td>
+                <td>Free / $10 Pro</td>
+                <td>$49.99 one-time</td>
+                <td>Free (Google account)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="callout" aria-label="Honest threat model">
+          <h3>Honest Threat Model: What Local Provenance Proves (and What It Does Not)</h3>
+          <p>
+            A SealDraft receipt cryptographically proves that the exact UTF-8 draft matches a tamper-evident local SHA-256 hash chain recorded during one continuous SealDraft session (duration, typing bursts, deletions, paste ratio, and word counts). It does NOT prove who physically sat at the keyboard, whether a user manually re-typed external text by hand, or protect against a compromised host OS or custom-compiled binary. Think of it as an offline, privacy-preserving flight recorder for honest writers—not DRM or surveillance.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="pricing" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Simple One-Time Pricing</span>
+          <h2>Pay once. Own it offline forever.</h2>
+          <p>Identical full-featured macOS 13+ Apple Silicon app across both distribution channels. No recurring fees.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="price-card price-card-featured">
+            <div>
+              <span class="eyebrow">Direct Distribution</span>
+              <h3 style="margin-top:12px;">Direct Notarized DMG</h3>
+              <div class="price-tag">$14.99</div>
+              <p class="price-sub">One-time purchase · Notarized Apple Silicon DMG</p>
+              <ul class="check-list">
+                <li><span class="check-mark">✓</span><span>Signed &amp; Apple-notarized <code>SealDraft.dmg</code> with zero license-server DRM</span></li>
+                <li><span class="check-mark">✓</span><span>Pure Human Paste Block (0% pasted), No-Backspace, Typewriter &amp; Focus modes</span></li>
+                <li><span class="check-mark">✓</span><span>Offline procedural keystroke clicks &amp; brown noise, Menu Bar Quick-Start &amp; 14-day streak</span></li>
+                <li><span class="check-mark">✓</span><span>Companion CLI verifier (<code>sealdraft-verify</code>), PDF certificates &amp; Obsidian/Git write-through</span></li>
+              </ul>
+            </div>
+            <div>
+              <a class="btn btn-primary btn-lg" style="width:100%;" href="support.html#install">Buy Direct DMG — $14.99</a>
+            </div>
+          </article>
+
+          <article class="price-card">
+            <div>
+              <span class="eyebrow eyebrow-seal">Apple Ecosystem</span>
+              <h3 style="margin-top:12px;">Mac App Store</h3>
+              <div class="price-tag">$14.99</div>
+              <p class="price-sub">One-time purchase · Family Sharing &amp; automatic updates</p>
+              <ul class="check-list">
+                <li><span class="check-mark">✓</span><span>Installed and updated automatically via the Mac App Store</span></li>
+                <li><span class="check-mark">✓</span><span>Identical zero-network App Sandbox binary &amp; pure safe Rust core</span></li>
+                <li><span class="check-mark">✓</span><span>Soft inline Markdown, Dark / Sepia / Light themes, offline procedural sound &amp; crash recovery</span></li>
+                <li><span class="check-mark">✓</span><span>Menu Bar Quick-Start, local 14-day streak, Obsidian/Git write-through &amp; <code>.json</code> / <code>.md</code> / <code>.pdf</code> receipts</span></li>
+              </ul>
+            </div>
+            <div>
+              <a class="btn btn-secondary btn-lg" style="width:100%;" href="support.html#install">View on Mac App Store — $14.99</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="doc-card" style="margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;">
+          <div style="max-width:640px;">
+            <span class="eyebrow">Zero-Upload Browser Verifier</span>
+            <h3 style="margin:10px 0 6px;font-family:var(--font-serif);font-size:24px;color:var(--teal-deep);">Received a SealDraft receipt? Verify it right here.</h3>
+            <p style="margin:0;color:var(--ink-soft);">
+              Our standalone WebCrypto SHA-256 verifier replays the entire hash chain, checks the genesis and terminal seal hashes, and matches your draft's SHA-256 and Unicode word count—100% locally in your browser.
+            </p>
+          </div>
+          <a class="btn btn-outline btn-lg" href="verify.html">Open Offline Receipt Verifier</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container container-narrow">
+        <div class="section-head">
+          <span class="eyebrow">FAQ</span>
+          <h2>Common questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button class="faq-trigger" type="button" aria-expanded="true">
+              <span>Can I ever get stuck inside the focus shield?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              No. Press <code>Ctrl+Opt+Cmd+Esc</code> twice within 3 seconds—or click <strong>Exit Early</strong> and then <strong>Confirm Exit</strong> in the top bar—at any time. SealDraft immediately flushes an atomic autosave to disk and transitions cleanly to the summary window so you can save your draft.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Does the provenance receipt contain my actual writing or keystrokes?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              Never. Receipts contain only aggregate counts (inserted/deleted characters, word count snapshots, monotonic elapsed timestamps, paste ratio, WPM) and SHA-256 hashes. Neither your prose nor individual keystrokes are stored in the receipt or session history.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Does the browser verifier upload my receipt or draft to a server?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              No. <a href="verify.html">verify.html</a> runs pure JavaScript with the browser's built-in <code>SubtleCrypto</code> SHA-256 API. You can disconnect Wi-Fi after loading the page and verification works identically—or run <code>sealdraft-verify</code> (or pipe stdin to <code>SealDraft --verify-receipt -</code>) in Terminal.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>What happens if my Mac loses power or crashes mid-session?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              SealDraft writes atomic local autosave files (temp file + <code>fsync</code> + atomic rename + directory <code>fsync</code>) inside its sandboxed Application Support container. On next launch, a recovery banner lets you restore your exact draft.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Does offline procedural sound or the 14-day streak need extra permissions?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              No. Mechanical keystroke clicks (<code>Cmd+Shift+S</code>) and ambient brown noise (<code>Cmd+Shift+A</code>) are synthesized locally in real time—with zero audio files, zero microphone permission, and zero network access. Your 14-day streak and Menu Bar Quick-Start history stay strictly on your Mac inside the App Sandbox.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Which Macs and macOS versions are supported?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              SealDraft requires macOS 13.0 (Ventura) or newer on Apple Silicon (M1/M2/M3/M4). Its Unicode word counter supports writing in any language, including Latin, Cyrillic, combining diacritics, and digits.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>SealDraft</strong> · <span>100% offline macOS focus editor · Zero trackers · Zero cookies</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="verify.html">Verify Receipt</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="support.html">Support &amp; Getting Started</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

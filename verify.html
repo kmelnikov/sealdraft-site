@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offline Receipt Verifier — SealDraft</title>
+  <meta name="description" content="Verify SealDraft SHA-256 provenance receipts and Markdown drafts 100% locally in your browser using WebCrypto SubtleCrypto. Zero uploads, zero servers.">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/icon.svg" alt="SealDraft icon" width="34" height="34">
+        <span>SealDraft</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html#features">Features</a>
+        <a href="verify.html" aria-current="page">Verify Receipt</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="index.html">Back to Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="verifier-hero">
+      <div class="container">
+        <span class="eyebrow">100% Local in Your Browser — Zero Uploads</span>
+        <h1>Offline SHA-256 Provenance Receipt Verifier</h1>
+        <p class="hero-lead" style="max-width:740px;">
+          Drop a SealDraft <code>.receipt.json</code> file and an optional <code>.md</code> / <code>.txt</code> draft below. Verification runs purely inside your browser via WebCrypto <code>SubtleCrypto</code> with byte-for-byte parity to <code>sealdraft-core</code>. Nothing ever leaves your device.
+        </p>
+
+        <div class="verifier-toolbar">
+          <button id="btn-demo-valid" class="btn btn-secondary" type="button">Load Valid Demo Receipt</button>
+          <button id="btn-demo-tampered" class="btn btn-outline" type="button">Load Tampered Demo Receipt</button>
+          <button id="btn-clear" class="btn btn-ghost" type="button">Clear</button>
+        </div>
+
+        <div class="drop-grid">
+          <div id="receipt-drop-zone" class="drop-zone">
+            <div class="drop-header">
+              <label for="receipt-input">1. Provenance Receipt (.receipt.json) — Required</label>
+              <label class="file-label" for="receipt-file">Choose file…</label>
+              <input id="receipt-file" class="file-input-hidden" type="file" accept=".json,application/json,text/plain">
+            </div>
+            <textarea id="receipt-input" class="verifier-textarea" spellcheck="false" placeholder="Drop a .receipt.json file here or paste JSON directly…"></textarea>
+            <div id="receipt-file-meta" class="file-meta">Drag &amp; drop a .receipt.json file or paste raw JSON. Strict RFC 8259 duplicate-key rejection enabled.</div>
+          </div>
+
+          <div id="doc-drop-zone" class="drop-zone">
+            <div class="drop-header">
+              <label for="doc-input">2. Draft Document (.md / .txt) — Optional</label>
+              <label class="file-label" for="doc-file">Choose file…</label>
+              <input id="doc-file" class="file-input-hidden" type="file" accept=".md,.txt,text/markdown,text/plain">
+            </div>
+            <textarea id="doc-input" class="verifier-textarea" spellcheck="false" placeholder="Optional: drop or paste the matching UTF-8 draft to verify final_document_sha256 and Unicode word count…"></textarea>
+            <div id="doc-file-meta" class="file-meta">Leave empty to verify the hash chain and terminal seal only.</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
+          <button id="btn-verify" class="btn btn-primary btn-lg" type="button">Verify Receipt Offline</button>
+          <span class="file-meta" style="margin:0;">Matches <code>sealdraft-verify &lt;receipt.json&gt; [--document &lt;draft.md&gt;]</code> &amp; <code>SealDraft --verify-receipt -</code></span>
+        </div>
+
+        <section id="result-card" class="result-card" aria-live="polite" hidden>
+          <div class="result-banner">
+            <span id="verdict-pill" class="verdict-pill">PENDING</span>
+            <span id="result-session-meta" class="mono" style="font-size:12.5px;color:var(--ink-muted);"></span>
+          </div>
+          <p id="verdict-detail" class="verdict-detail"></p>
+
+          <div class="stat-grid">
+            <div class="stat-box">
+              <span class="stat-label">Outcome</span>
+              <div id="stat-outcome" class="stat-value">—</div>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Events Checked</span>
+              <div id="stat-events" class="stat-value">0</div>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Paste Ratio</span>
+              <div id="stat-paste" class="stat-value">—</div>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Pace (WPM)</span>
+              <div id="stat-wpm" class="stat-value">—</div>
+            </div>
+          </div>
+
+          <div id="checks-grid" class="checks-grid"></div>
+
+          <dl id="hash-list" class="hash-list"></dl>
+        </section>
+
+        <aside class="callout" style="margin-top:32px;">
+          <h3>Prefer command-line verification?</h3>
+          <p>
+            Use the companion non-sandboxed CLI bundled in the Direct DMG:
+            <code>sealdraft-verify session.receipt.json --document draft.md</code>,
+            or pipe stdin into the sandboxed app binary:
+            <code>cat session.receipt.json | /Applications/SealDraft.app/Contents/MacOS/SealDraft --verify-receipt -</code>
+            (exit code <code>0</code> = valid, <code>1</code> = invalid or tampered).
+          </p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>SealDraft</strong> · Offline WebCrypto SHA-256 Verifier · Zero uploads</div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { verifyReceipt } from "./verifier.js";
+
+    const DEMO_DRAFT =
+      "Deep work begins when every escape hatch disappears.\n\n" +
+      "Instead of fighting browser tabs and notifications for forty minutes, I locked the screen for a focused sprint and typed every sentence from scratch. SealDraft recorded each writing burst in a local SHA-256 hash chain without ever touching the network.\n";
+
+    const TAMPERED_DRAFT = DEMO_DRAFT.replace("forty minutes", "ninety minutes");
+
+    const DEMO_RECEIPT = JSON.stringify({
+      schema_version: 1,
+      session_id: "sd-20261224-demo-01",
+      started_at_unix_ms: 1798110000000,
+      finished_at_unix_ms: 1798110180000,
+      outcome: "completed",
+      goal_mode: "words",
+      target_words: 45,
+      target_minutes: 0,
+      baseline_words: 0,
+      final_words: 48,
+      added_words: 48,
+      duration_ms: 180000,
+      wpm: 16,
+      typed_chars: 306,
+      pasted_chars: 0,
+      paste_ratio: 0,
+      baseline_document_sha256: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      final_document_sha256: "c5fbe26ed478d2768da0f489a1495fa5955a493077fb05019cc3f199c927836d",
+      genesis_hash: "ffc5f41d04fadffdce8a1119961f1cd81124ea8418d939c3a6a3d9df0a5d7347",
+      final_chain_hash: "d8bedc4bf7aa0c6faab94f8b926b3539564db3b860a081ad5a6e1aeb4c4d2972",
+      seal_hash: "60fc76c1c66765845ca8a0c46a63ca326ccf0ed278f8d6ff064042ed18691c9f",
+      events: [
+        { seq: 0, t_ms: 0, kind: "checkpoint", inserted_chars: 0, deleted_chars: 0, word_count: 0, event_hash: "5613dfb5431ace14e8fe03688d106f5c383781438dfb488b3c55db55b8d0aa56" },
+        { seq: 1, t_ms: 14200, kind: "typed", inserted_chars: 52, deleted_chars: 0, word_count: 8, event_hash: "2ee338b6376f5fa9f627a27f3c70087f602b71e3117e782b894b690ac1da6119" },
+        { seq: 2, t_ms: 48600, kind: "typed", inserted_chars: 86, deleted_chars: 0, word_count: 22, event_hash: "35c02bd3047770955182369bb8e538b307732abddd2ad255fb6ae7e3749ae513" },
+        { seq: 3, t_ms: 61400, kind: "delete", inserted_chars: 0, deleted_chars: 7, word_count: 21, event_hash: "b0e691ab8744b91f326095dad536d181a7401ec6b3ac89b219183ae2a8bf6768" },
+        { seq: 4, t_ms: 118900, kind: "typed", inserted_chars: 94, deleted_chars: 0, word_count: 37, event_hash: "3a1810e3cddb16cef3f7d3bbce90e0c584be8edf0deb85c2a19e12bc9d5a91f8" },
+        { seq: 5, t_ms: 174500, kind: "typed", inserted_chars: 74, deleted_chars: 0, word_count: 48, event_hash: "7514fb04c6b2dec4710ba169788ddd5136e92f5f6828863e67969c2a6e63489b" },
+        { seq: 6, t_ms: 180000, kind: "checkpoint", inserted_chars: 0, deleted_chars: 0, word_count: 48, event_hash: "d8bedc4bf7aa0c6faab94f8b926b3539564db3b860a081ad5a6e1aeb4c4d2972" }
+      ]
+    }, null, 2);
+
+    const receiptInput = document.getElementById("receipt-input");
+    const docInput = document.getElementById("doc-input");
+    const receiptMeta = document.getElementById("receipt-file-meta");
+    const docMeta = document.getElementById("doc-file-meta");
+    const resultCard = document.getElementById("result-card");
+    const verdictPill = document.getElementById("verdict-pill");
+    const verdictDetail = document.getElementById("verdict-detail");
+    const sessionMeta = document.getElementById("result-session-meta");
+    const statOutcome = document.getElementById("stat-outcome");
+    const statEvents = document.getElementById("stat-events");
+    const statPaste = document.getElementById("stat-paste");
+    const statWpm = document.getElementById("stat-wpm");
+    const checksGrid = document.getElementById("checks-grid");
+    const hashList = document.getElementById("hash-list");
+
+    function createCheckChip(label, status) {
+      const div = document.createElement("div");
+      const cls = status === true ? "pass" : status === false ? "fail" : "skip";
+      const icon = status === true ? "✓" : status === false ? "✕" : "•";
+      div.className = `check-chip ${cls}`;
+      div.textContent = `${icon} ${label}`;
+      return div;
+    }
+
+    function createHashRow(label, value) {
+      const wrap = document.createElement("div");
+      wrap.className = "hash-row";
+      const dt = document.createElement("dt");
+      dt.textContent = label;
+      const dd = document.createElement("dd");
+      dd.textContent = value || "—";
+      wrap.append(dt, dd);
+      return wrap;
+    }
+
+    function renderResult(report) {
+      resultCard.hidden = false;
+      resultCard.classList.toggle("is-valid", report.valid);
+      resultCard.classList.toggle("is-invalid", !report.valid);
+
+      verdictPill.className = `verdict-pill ${report.valid ? "is-valid" : "is-invalid"}`;
+      verdictPill.textContent = report.valid ? "VALID RECEIPT" : "INVALID / TAMPERED";
+      verdictDetail.textContent = report.detail;
+
+      const s = report.summary;
+      sessionMeta.textContent = s ? `session: ${s.sessionId} · mode: ${s.goalMode}` : "";
+      statOutcome.textContent = s ? s.outcome : "—";
+      statEvents.textContent = String(report.eventsChecked);
+      statPaste.textContent = s && s.pasteRatio !== null ? `${(s.pasteRatio * 100).toFixed(1)}%` : "—";
+      statWpm.textContent = s && s.wpm !== null ? `${s.wpm.toFixed(1)}` : "—";
+
+      checksGrid.replaceChildren(
+        createCheckChip("Strict RFC 8259 JSON", report.checks.jsonValid),
+        createCheckChip("Genesis Hash (v1)", report.checks.genesisValid),
+        createCheckChip("SHA-256 Event Chain", report.checks.chainValid),
+        createCheckChip("Totals, Pace & Goal", report.checks.totalsValid),
+        createCheckChip("Terminal Seal Hash", report.checks.sealValid),
+        createCheckChip(
+          report.documentHashChecked ? "Document SHA-256 & Words" : "Document (Not Provided)",
+          report.documentHashChecked ? (report.checks.documentHashValid && report.checks.documentWordsValid) : null,
+        ),
+      );
+
+      hashList.replaceChildren();
+      if (s) {
+        hashList.append(
+          createHashRow("Genesis Hash", s.genesisHash),
+          createHashRow("Final Chain Hash", s.finalChainHash),
+          createHashRow("Terminal Seal Hash", s.sealHash),
+          createHashRow("Document SHA-256", s.finalDocumentSha256),
+        );
+      }
+    }
+
+    async function runVerification() {
+      const receiptText = receiptInput.value;
+      const docText = docInput.value.length > 0 ? docInput.value : null;
+      const report = await verifyReceipt(receiptText, docText);
+      renderResult(report);
+      resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function wireFileZone(zoneId, fileInputId, textareaEl, metaEl) {
+      const zone = document.getElementById(zoneId);
+      const fileInput = document.getElementById(fileInputId);
+
+      async function loadFile(file) {
+        if (!file) return;
+        textareaEl.value = await file.text();
+        metaEl.textContent = `Loaded locally: ${file.name} (${file.size.toLocaleString()} bytes) — 0 bytes uploaded`;
+        if (receiptInput.value.trim().length > 0) {
+          await runVerification();
+        }
+      }
+
+      fileInput.addEventListener("change", () => loadFile(fileInput.files?.[0]));
+      zone.addEventListener("dragover", (ev) => { ev.preventDefault(); zone.classList.add("is-dragover"); });
+      zone.addEventListener("dragleave", () => zone.classList.remove("is-dragover"));
+      zone.addEventListener("drop", (ev) => {
+        ev.preventDefault();
+        zone.classList.remove("is-dragover");
+        loadFile(ev.dataTransfer?.files?.[0]);
+      });
+    }
+
+    wireFileZone("receipt-drop-zone", "receipt-file", receiptInput, receiptMeta);
+    wireFileZone("doc-drop-zone", "doc-file", docInput, docMeta);
+
+    document.getElementById("btn-verify").addEventListener("click", runVerification);
+    document.getElementById("btn-demo-valid").addEventListener("click", async () => {
+      receiptInput.value = DEMO_RECEIPT;
+      docInput.value = DEMO_DRAFT;
+      receiptMeta.textContent = "Loaded genuine sealdraft-core demo receipt (7 events, 0% paste).";
+      docMeta.textContent = "Loaded exact matching demo draft (48 words).";
+      await runVerification();
+    });
+    document.getElementById("btn-demo-tampered").addEventListener("click", async () => {
+      receiptInput.value = DEMO_RECEIPT;
+      docInput.value = TAMPERED_DRAFT;
+      receiptMeta.textContent = "Loaded valid demo receipt — paired with a tampered draft.";
+      docMeta.textContent = "Tampered draft: changed 'forty minutes' -> 'ninety minutes' (same word count, broken SHA-256).";
+      await runVerification();
+    });
+    document.getElementById("btn-clear").addEventListener("click", () => {
+      receiptInput.value = "";
+      docInput.value = "";
+      receiptMeta.textContent = "Cleared. Drop a .receipt.json file or paste raw JSON.";
+      docMeta.textContent = "Leave empty to verify the hash chain and terminal seal only.";
+      resultCard.hidden = true;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — SealDraft</title>
+  <meta name="description" content="SealDraft operates 100% offline with zero network entitlements, zero telemetry, zero accounts, and zero TCC permissions.">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/icon.svg" alt="SealDraft icon" width="34" height="34">
+        <span>SealDraft</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html#features">Features</a>
+        <a href="verify.html">Verify Receipt</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="privacy.html" aria-current="page">Privacy</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="index.html">Back to Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-article">
+    <div class="container container-narrow">
+      <span class="eyebrow">App Store Privacy Statement · Version 0.1.0</span>
+      <h1>SealDraft Privacy Policy</h1>
+      <p>
+        SealDraft operates 100% offline and does not collect, transmit, sync, or sell personal data or draft text.
+      </p>
+
+      <div class="doc-card">
+        <h2 style="margin-top:0;">Zero Network &amp; Zero Telemetry</h2>
+        <p>
+          The application has no account system, analytics, advertising, telemetry, crash reporting, cloud sync, AI endpoints, or network communication. Its macOS App Sandbox entitlements exclude both <code>com.apple.security.network.client</code> and <code>com.apple.security.network.server</code>, and the binary links zero networking frameworks.
+        </p>
+
+        <h2>Sandboxed File Access &amp; Zero TCC Permissions</h2>
+        <p>
+          SealDraft runs inside the macOS App Sandbox (<code>com.apple.security.app-sandbox</code>) with only user-selected file read/write access (<code>com.apple.security.files.user-selected.read-write</code>). It reads or writes external <code>.md</code>, <code>.txt</code>, <code>.json</code>, or <code>.pdf</code> files solely when you choose a location through standard macOS Open and Save panels.
+        </p>
+        <p>
+          SealDraft never requests or uses Accessibility, Input Monitoring, Screen Recording, Camera, Microphone, Contacts, Calendars, Photos, Location, or Full Disk Access permissions.
+        </p>
+
+        <h2>Local Crash-Safe Autosave</h2>
+        <p>
+          While a focus session is active—or while an unfinished draft awaits crash recovery—SealDraft writes atomic local autosave files (<code>autosave.draft.md</code> and <code>autosave.meta.json</code>) inside its local Application Support directory (<code>~/Library/Application Support/SealDraft</code> inside the app container) together with an advisory single-instance lock file (<code>instance.lock</code>). Saving your completed draft or discarding a recovery banner removes the temporary autosave draft and metadata files from disk.
+        </p>
+
+        <h2>Local Preferences &amp; Bounded Session History (Zero Draft Text)</h2>
+        <p>
+          SealDraft stores 13 non-personal local preference keys in macOS <code>NSUserDefaults</code>:
+          goal mode (<code>sealdraft.goalMode</code>), target words (<code>sealdraft.targetWords</code>), target minutes (<code>sealdraft.targetMinutes</code>), theme (<code>sealdraft.themeId</code>), font size (<code>sealdraft.fontSize</code>), soft Markdown styling (<code>sealdraft.markdownStyling</code>), typewriter mode (<code>sealdraft.typewriterMode</code>), focus paragraph (<code>sealdraft.focusParagraph</code>), paste block (<code>sealdraft.blockPaste</code>), no-backspace (<code>sealdraft.noBackspace</code>), keystroke sound (<code>sealdraft.typewriterSound</code>), ambient noise (<code>sealdraft.ambientSound</code>), and menu bar icon visibility (<code>sealdraft.showMenuBarIcon</code>), plus local window geometry (<code>SealDraftSetupWindowV2</code> and <code>SealDraftSummaryWindowV2</code>).
+        </p>
+        <p>
+          SealDraft also maintains a bounded local summary of up to 200 completed or early-exited sessions in <code>history.json</code> inside its local Application Support directory. Each record stores only aggregate session metadata:
+        </p>
+        <ul>
+          <li><code>session_id</code> and completion timestamp (<code>finished_at_unix_ms</code>)</li>
+          <li><code>outcome</code> (<code>completed</code> or <code>emergency_exited</code>) and <code>goal_mode</code></li>
+          <li><code>added_words</code>, <code>duration_ms</code>, <code>wpm</code>, and <code>paste_ratio</code></li>
+          <li><code>final_document_sha256</code> and <code>seal_hash</code></li>
+        </ul>
+        <p>
+          <code>history.json</code> never stores draft prose, file paths, keystroke characters, or clipboard text. Older entries beyond the latest 200 records are pruned automatically.
+        </p>
+
+        <h2>Offline Provenance Receipts &amp; Website Verifier</h2>
+        <p>
+          Optional <code>.json</code>, <code>.md</code>, and <code>.pdf</code> provenance receipts exported at the end of a session contain only aggregate edit counts, monotonic timestamps, word counts, and local SHA-256 cryptographic hashes—never the prose of your draft. Receipts stay on your Mac unless you choose to share them.
+        </p>
+        <p>
+          This static website uses zero cookies, zero client-side analytics pixels, and zero third-party CDNs. The <a href="verify.html">Offline Receipt Verifier</a> computes SHA-256 hashes strictly inside your browser via WebCrypto <code>SubtleCrypto</code> and uploads zero bytes.
+        </p>
+        <p style="margin-bottom:0;">
+          <em>This statement applies to SealDraft 0.1.0. For privacy questions, see <a href="support.html">Support</a>.</em>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>SealDraft</strong> · 100% offline · Zero trackers · Zero cookies</div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="verify.html">Verify Receipt</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
